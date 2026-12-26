@@ -1,0 +1,1185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mora</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F6EFE4;
+      --surface: #EFE3D2;
+      --surface-elevated: #FFFBF4;
+      --choco: #2E1813;
+      --choco-soft: #5A382E;
+      --burgundy: #6A1B29;
+      --burgundy-dark: #4E111C;
+      --border: #D9C4AE;
+      --text: #2E1813;
+      --muted: #6E5046;
+      --radius: 24px;
+      --radius-pill: 999px;
+      --shadow: 0 14px 34px rgba(46, 24, 19, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", system-ui, sans-serif;
+      line-height: 1.55;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 28px;
+      background: var(--surface-elevated);
+      border-bottom: 2px solid rgba(106, 27, 41, 0.16);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-name {
+      font-family: "Newsreader", "Lora", serif;
+      font-size: 1.55rem;
+      font-weight: 600;
+      color: var(--burgundy);
+    }
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(106, 27, 41, 0.12);
+      color: var(--burgundy);
+      border: 1px solid rgba(106, 27, 41, 0.28);
+    }
+
+    .nav-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    button, select, input, textarea {
+      font: inherit;
+      color: var(--text);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+    }
+    button { padding: 9px 16px; border-radius: var(--radius-pill); cursor: pointer; font-weight: 500; }
+    button.primary { background: var(--burgundy); color: #FFFBF4; border-color: var(--burgundy); }
+    button.primary:hover { background: var(--burgundy-dark); }
+    button.active { background: var(--choco); color: #FFFBF4; border-color: var(--choco); }
+
+    main { max-width: 1160px; margin: 0 auto; padding: 0 20px 80px; }
+    .screen { display: none; }
+    .screen.active { display: block; }
+
+    .screen[data-screen="workshop"] > .card {
+      margin-top: 22px;
+      padding: 0;
+      overflow: hidden;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .screen[data-screen="workshop"] > .card > h1 {
+      margin: 0;
+      padding: 34px 32px 58px;
+      background: linear-gradient(135deg, var(--burgundy) 0%, var(--choco) 100%);
+      color: #FFFBF4;
+      font-family: "Newsreader", "Lora", serif;
+      font-size: 2.2rem;
+      position: relative;
+    }
+    .screen[data-screen="workshop"] > .card > h1::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: -1px;
+      height: 36px;
+      background: var(--surface-elevated);
+      border-top-left-radius: 46% 36px;
+      border-top-right-radius: 46% 36px;
+    }
+    .screen[data-screen="workshop"] > .card > :not(h1) {
+      margin-left: 32px;
+      margin-right: 32px;
+    }
+    .screen[data-screen="workshop"] > .card > .chips { margin-bottom: 30px; }
+
+    .card {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    @media (max-width: 820px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 14px; border-radius: var(--radius-pill);
+      background: var(--surface); border: 1px solid var(--border); font-size: 0.9rem;
+    }
+    .chip button { padding: 0 4px; border: none; background: transparent; color: var(--burgundy); font-weight: 700; }
+
+    .reader-layout { display: grid; grid-template-columns: 65fr 35fr; gap: 20px; align-items: start; margin-top: 22px; }
+    @media (max-width: 900px) { .reader-layout { grid-template-columns: 1fr; } }
+
+    .story-col { max-width: 72ch; }
+    .story-text { font-family: "Newsreader", "Lora", serif; font-size: 1.18rem; line-height: 1.8; }
+    .word-hit {
+      background: rgba(106, 27, 41, 0.12);
+      color: var(--burgundy);
+      padding: 1px 6px; border-radius: 8px; cursor: pointer;
+    }
+    .word-hit.selected { background: var(--burgundy); color: #FFFBF4; font-weight: 600; }
+    .cloze-mode .word-hit:not(.revealed) {
+      filter: blur(6px); user-select: none; background: rgba(46, 24, 19, 0.24); color: transparent;
+    }
+
+    #grammarRadarBox {
+      margin-top: 20px;
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: var(--choco);
+      color: #FFFBF4;
+    }
+    #grammarRadarBox .muted { color: #E5D2BE; }
+    #grammarRadarBox .badge { background: rgba(255, 251, 244, 0.16); color: #FFFBF4; border-color: rgba(255, 251, 244, 0.3); }
+
+    .tabs { display: flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
+    .muted { color: var(--muted); font-size: 0.9rem; }
+    .warn-text { color: var(--burgundy); font-weight: 600; }
+    .ok-text { color: var(--choco); font-weight: 600; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .status-btn.selected { background: var(--burgundy); color: #FFFBF4; border-color: var(--burgundy); }
+
+    #summaryStats .card { background: var(--choco); color: #FFFBF4; border-color: var(--choco); }
+    #summaryStats .card:nth-child(2) { background: var(--burgundy); border-color: var(--burgundy); }
+    #summaryStats .card .muted { color: #E5D2BE; }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 14px; }
+    th, td { text-align: left; padding: 10px; border-bottom: 1px solid var(--border); font-size: 0.92rem; }
+    th { background: var(--surface); color: var(--choco); }
+
+    .toast {
+      position: fixed; right: 20px; bottom: 20px; z-index: 30;
+      background: var(--choco); color: #FFFBF4; padding: 10px 16px; border-radius: var(--radius-pill);
+      opacity: 0; transform: translateY(8px); pointer-events: none; transition: 0.2s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    #panelCloze button { white-space: nowrap; }
+    .word-counter-warn { color: var(--burgundy); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="brand-name">Mora</span>
+      
+      <span class="badge" id="offlineBadge" style="display:none; background: rgba(106,27,41,0.14); color: var(--burgundy); border-color: var(--burgundy);">Offline</span>
+    </div>
+    <div class="nav-group">
+      <select id="uiLangSelect" aria-label="Interface language">
+        <option value="en">UI: English</option>
+        <option value="uk">UI: Українська</option>
+        <option value="es">UI: Español</option>
+        <option value="pl">UI: Polski</option>
+      </select>
+      <button data-nav="workshop" class="active" id="navWorkshop">Workshop</button>
+      <button data-nav="reader" id="navReader">Reader</button>
+      <button data-nav="summary" id="navSummary">Summary</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="screen active" data-screen="workshop">
+      <div class="card">
+        <h1 id="tWorkshopTitle" style="margin-top:0;">Workshop</h1>
+        <div class="grid-3">
+          <div>
+            <label class="muted" id="tTargetLangLabel">Target language</label>
+            <select id="targetLang" style="width:100%; padding:8px; margin-top:4px;">
+              <option value="en-US">English (en-US)</option>
+              <option value="es-ES">Español (es-ES)</option>
+              <option value="pl-PL">Polski (pl-PL)</option>
+              <option value="it-IT">Italiano (it-IT)</option>
+              <option value="fr-FR">Français (fr-FR)</option>
+              <option value="de-DE">Deutsch (de-DE)</option>
+              <option value="uk-UA">Українська (uk-UA)</option>
+            </select>
+          </div>
+          <div>
+            <label class="muted" id="tLevelLabel">Level</label>
+            <select id="levelSelect" style="width:100%; padding:8px; margin-top:4px;">
+              <option>A2</option><option>B1</option><option selected>B2</option><option>C1</option>
+            </select>
+          </div>
+          <div>
+            <label class="muted" id="tFormatToneLabel">Format & Tone</label>
+            <div style="display:flex; gap:8px; margin-top:4px;">
+              <select id="formatSelect" style="flex:1; padding:8px;">
+                <option value="story">Story</option>
+                <option value="dialogue">Dialogue</option>
+                <option value="blog">Blog</option>
+              </select>
+              <select id="toneSelect" style="flex:1; padding:8px;">
+                <option value="irony">Irony</option>
+                <option value="thriller">Thriller</option>
+                <option value="realism" selected>Realism</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:14px;">
+          <div>
+            <label class="muted" id="tTopicLabel">Topic preset or custom</label>
+            <div style="display:flex; gap:8px; margin-top:4px;">
+              <select id="topicPreset" style="padding:8px;">
+                <option value="City commuting">City commuting</option>
+                <option value="Late-night cafe">Late-night cafe</option>
+                <option value="Team sprint">Team sprint</option>
+                <option value="Travel delay">Travel delay</option>
+              </select>
+              <input id="topicCustom" placeholder="Custom topic..." style="flex:1; padding:8px;" />
+            </div>
+          </div>
+          <div>
+            <label class="muted" id="tWordsLabel">Words (5–15, Enter or comma)</label>
+            <input id="wordInput" placeholder="e.g. reluctant, detour, plausible..." style="width:100%; padding:8px; margin-top:4px;" />
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px; flex-wrap:wrap; gap:8px;">
+          <div class="muted" id="wordCounter">0 / 15 words</div>
+          <div class="muted" id="storyCapNote">Story limit: up to 100 words</div>
+          <div style="display:flex; gap:8px;">
+            <button id="trySampleBtn" type="button">Try sample</button>
+            <button id="generateBtn" class="primary" type="button">Create story</button>
+          </div>
+        </div>
+
+        <div class="chips" id="chipsContainer"></div>
+        <div class="card" style="margin-top:16px; padding:16px; background:var(--surface); box-shadow:none;">
+          <div style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; align-items:center;">
+            <div>
+              <strong>AI Engine (optional)</strong>
+              <div class="muted" id="aiStatusText">Mode: Local fallback (offline-safe)</div>
+            </div>
+            <label class="chip" style="cursor:pointer;">
+              <input type="checkbox" id="useAiToggle" /> Use LLM API
+            </label>
+          </div>
+          <div class="grid-3" style="margin-top:10px;">
+            <input id="aiEndpointInput" placeholder="Endpoint (e.g. https://api.openai.com/v1/chat/completions)" style="padding:8px;" />
+            <input id="aiModelInput" placeholder="Model (e.g. gpt-4o-mini)" style="padding:8px;" />
+            <input id="aiKeyInput" type="password" placeholder="API key (stored in memory/session only)" style="padding:8px;" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" data-screen="reader">
+      <div class="reader-layout">
+        <div class="card story-col" id="storyCard">
+          <div style="display:flex; justify-content:space-between; gap:8px; align-items:center; flex-wrap:wrap;">
+            <div class="muted" id="readerMeta"></div>
+            <button id="toggleBlurBtn" type="button" style="display:none; padding:4px 10px; font-size:0.85rem;">Reveal context</button>
+          </div>
+          <h2 id="storyTitle" style="margin:6px 0 12px; font-family:'Newsreader',serif;"></h2>
+          <div class="story-text" id="storyBody"></div>
+          <div id="extraWordsBox" class="muted" style="margin-top:16px;"></div>
+          <div id="grammarRadarBox" style="margin-top:18px; padding-top:12px; border-top:1px solid var(--border);"></div>
+        </div>
+
+        <div class="card">
+          <div class="tabs">
+            <button class="active" data-tab="card" id="tabCard">Word card</button>
+            <button data-tab="cloze" id="tabCloze">Cloze Test</button>
+            <button data-tab="sentence" id="tabSentence">My sentence</button>
+          </div>
+
+          <div id="panelCard">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <h3 id="cardTerm" style="margin:0;">—</h3>
+              <button id="speakBtn" type="button">🔊 Speak</button>
+            </div>
+            <p class="muted" id="cardSource" style="margin:4px 0 8px;"></p>
+            <p id="cardDef" style="margin:6px 0;"></p>
+            <p class="muted" id="cardSyn" style="margin:6px 0;"></p>
+            <div class="pill-row" id="statusButtons"></div>
+          </div>
+
+          <div id="panelCloze" style="display:none;">
+            <p class="muted" id="clozePrompt"></p>
+            <p id="clozeSentence" style="font-family:'Newsreader',serif; font-size:1.05rem;"></p>
+            <input id="clozeInput" placeholder="Type missing word..." style="width:100%; padding:8px; margin-bottom:8px;" />
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="primary" id="clozeCheckBtn" type="button">Check</button>
+              <button id="clozeHintBtn" type="button">Hint</button>
+              <button id="clozeNextBtn" type="button">Next</button>
+            </div>
+            <p id="clozeFeedback" style="margin-top:10px;"></p>
+          </div>
+
+          <div id="panelSentence" style="display:none;">
+            <p class="muted" id="sentTargets"></p>
+            <textarea id="userSentenceInput" rows="3" placeholder="Write 1 sentence using 2–3 target words..." style="width:100%; padding:8px;"></textarea>
+            <div class="muted" id="sentenceWordCounter" style="margin-top:4px;">0 / 100 words</div>
+            <button class="primary" id="checkSentenceBtn" type="button" style="margin-top:8px;">Check sentence</button>
+            <div id="sentenceFeedback" style="margin-top:10px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" data-screen="summary">
+      <div class="card">
+        <h2 style="margin-top:0;" id="summaryTitle">Summary</h2>
+        <div class="grid-3" id="summaryStats"></div>
+        <p id="summarySentence" style="margin-top:14px;"></p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
+          <button id="saveProgressBtn" type="button">Save progress</button>
+          <button class="primary" id="exportCsvBtn" type="button">Download mora-deck.csv</button>
+          <button id="backToWorkshopBtn" type="button">New story</button>
+        </div>
+        <table>
+          <thead>
+            <tr><th id="thWord">Word</th><th id="thStatus">Status</th><th id="thCloze">Cloze</th><th id="thDef">Definition</th></tr>
+          </thead>
+          <tbody id="summaryTable"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const STORAGE_KEY = "mora_state_v2";
+    const STATUSES = ["New", "Seen", "Recognizing", "Speaking"];
+    const MAX_STORY_WORDS = 100;
+    const MAX_SENTENCE_WORDS = 100;
+
+    const I18N = {
+      en: {
+        workshopTitle: "Workshop", targetLang: "Target language", level: "Level", formatTone: "Format & Tone",
+        topic: "Topic preset or custom", wordsLabel: "Words (5–15, Enter or comma)",
+        workshop: "Workshop", reader: "Reader", summary: "Summary", generate: "Create story", sample: "Try sample",
+        tabCard: "Word card", tabCloze: "Cloze Test", tabSentence: "My sentence",
+        summaryTitle: "Summary", save: "Save progress", csv: "Download mora-deck.csv", newStory: "New story",
+        savedToast: "Saved to localStorage.", synonymPrefix: "Synonym", clozeStat: "Cloze passed",
+        sentStat: "Sentence check", statusStat: "Recognizing / Speaking", radarTitle: "Grammar Radar",
+        radarEmpty: "No passive, conditional, or modal patterns detected in this draft.",
+        revealContext: "Reveal context", hideContext: "Hide context", lastSent: "Last sentence", noSent: "No custom sentence yet.",
+        thWord: "Word", thStatus: "Status", thCloze: "Cloze", thDef: "Definition"
+      },
+      uk: {
+        workshopTitle: "Майстерня", targetLang: "Мова вивчення", level: "Рівень", formatTone: "Формат і тон",
+        topic: "Тема або свій варіант", wordsLabel: "Слова (5–15, Enter або кома)",
+        workshop: "Майстерня", reader: "Читалка", summary: "Зведення", generate: "Створити історію", sample: "Спробувати приклад",
+        tabCard: "Картка слова", tabCloze: "Пропуски", tabSentence: "Моє речення",
+        summaryTitle: "Зведення", save: "Зберегти прогрес", csv: "Завантажити mora-deck.csv", newStory: "Нова історія",
+        savedToast: "Збережено в localStorage.", synonymPrefix: "Синонім", clozeStat: "Пропусків пройдено",
+        sentStat: "Перевірка речення", statusStat: "Упізнаю / У мовленні", radarTitle: "Grammar Radar",
+        radarEmpty: "У цьому чернетковому тексті не знайдено пасиву, умовних чи модальних конструкцій.",
+        revealContext: "Показати контекст", hideContext: "Сховати контекст", lastSent: "Останнє речення", noSent: "Речення ще немає.",
+        thWord: "Слово", thStatus: "Статус", thCloze: "Пропуск", thDef: "Визначення"
+      },
+      es: {
+        workshopTitle: "Taller", targetLang: "Idioma objetivo", level: "Nivel", formatTone: "Formato y tono",
+        topic: "Tema predefinido o propio", wordsLabel: "Palabras (5–15, Enter o coma)",
+        workshop: "Taller", reader: "Lector", summary: "Resumen", generate: "Crear historia", sample: "Probar ejemplo",
+        tabCard: "Ficha", tabCloze: "Huecos", tabSentence: "Mi oración",
+        summaryTitle: "Resumen", save: "Guardar progreso", csv: "Descargar mora-deck.csv", newStory: "Nueva historia",
+        savedToast: "Guardado en localStorage.", synonymPrefix: "Sinónimo", clozeStat: "Huecos resueltos",
+        sentStat: "Revisión de oración", statusStat: "Reconozco / Hablo", radarTitle: "Grammar Radar",
+        radarEmpty: "No se detectaron patrones pasivos, condicionales o modales en este borrador.",
+        revealContext: "Mostrar contexto", hideContext: "Ocultar contexto", lastSent: "Última oración", noSent: "Aún no hay oración.",
+        thWord: "Palabra", thStatus: "Estado", thCloze: "Hueco", thDef: "Definición"
+      },
+      pl: {
+        workshopTitle: "Warsztat", targetLang: "Język docelowy", level: "Poziom", formatTone: "Format i ton",
+        topic: "Temat lub własny wpis", wordsLabel: "Słowa (5–15, Enter lub przecinek)",
+        workshop: "Warsztat", reader: "Czytnik", summary: "Podsumowanie", generate: "Utwórz historię", sample: "Wypróbuj przykład",
+        tabCard: "Fiszka", tabCloze: "Luki", tabSentence: "Moje zdanie",
+        summaryTitle: "Podsumowanie", save: "Zapisz postęp", csv: "Pobierz mora-deck.csv", newStory: "Nowa historia",
+        savedToast: "Zapisano w localStorage.", synonymPrefix: "Synonim", clozeStat: "Luk zaliczonych",
+        sentStat: "Ocena zdania", statusStat: "Rozpoznaję / Mówię", radarTitle: "Grammar Radar",
+        radarEmpty: "W tym szkicu nie wykryto strony biernej, trybu warunkowego ani czasowników modalnych.",
+        revealContext: "Pokaż kontekst", hideContext: "Ukryj kontekst", lastSent: "Ostatnie zdanie", noSent: "Brak własnego zdania.",
+        thWord: "Słowo", thStatus: "Status", thCloze: "Luka", thDef: "Definicja"
+      }
+    };
+
+    const LOCAL_DICT = {
+      reluctant: { def: "Unwilling and hesitant; slow to act.", syn: "hesitant" },
+      detour: { def: "A longer route taken to avoid a problem.", syn: "diversion" },
+      plausible: { def: "Seeming reasonable or probable.", syn: "believable" },
+      subtle: { def: "Delicate, understated, not obvious.", syn: "nuanced" },
+      leverage: { def: "Use something to maximum advantage.", syn: "utilize" },
+      deadline: { def: "The latest time by which something must be finished.", syn: "cut-off" }
+    };
+
+    const SAMPLES = {
+      "en-US": ["reluctant", "detour", "plausible", "subtle", "leverage", "deadline"],
+      "es-ES": ["madrugada", "atajo", "dudoso", "sutil", "aprovechar", "plazo"],
+      "pl-PL": ["objazd", "wahanie", "subtelny", "termin", "wykorzystać", "trop"],
+      "it-IT": ["deviazione", "esitazione", "plausibile", "sottile", "scadenza", "leva"],
+      "fr-FR": ["détour", "hésitation", "plausible", "subtil", "échéance", "levier"],
+      "de-DE": ["Umweg", "Zögern", "plausibel", "subtil", "Frist", "Hebel"],
+      "uk-UA": ["обхід", "вагання", "правдоподібний", "нюанс", "ресурс", "дедлайн"]
+    };
+
+    const defaultState = () => ({
+      uiLang: "en",
+      screen: "workshop",
+      activeTab: "card",
+      blurInCloze: true,
+      targetLang: "en-US",
+      level: "B2",
+      format: "story",
+      tone: "realism",
+      topic: "City commuting",
+      words: [],
+      story: null,
+      selectedWordId: null,
+      clozeIndex: 0,
+      clozeAttempts: {},
+      userSentence: "",
+      sentenceReport: null
+    });
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? { ...defaultState(), ...JSON.parse(raw) } : defaultState();
+      } catch {
+        return defaultState();
+      }
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 1800);
+    }
+
+    function countWords(text) {
+      return String(text || "").trim().split(/\s+/).filter(Boolean).length;
+    }
+
+    function updateSentenceCounter() {
+      const ta = document.getElementById("userSentenceInput");
+      const counter = document.getElementById("sentenceWordCounter");
+      if (!ta || !counter) return;
+      const n = countWords(ta.value);
+      counter.textContent = `${n} / ${MAX_SENTENCE_WORDS} words`;
+      counter.classList.toggle("word-counter-warn", n > MAX_SENTENCE_WORDS);
+    }
+
+    function applyI18n() {
+      const d = I18N[state.uiLang] || I18N.en;
+      const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+      set("navWorkshop", d.workshop);
+      set("navReader", d.reader);
+      set("navSummary", d.summary);
+      set("tWorkshopTitle", d.workshopTitle);
+      set("tTargetLangLabel", d.targetLang);
+      set("tLevelLabel", d.level);
+      set("tFormatToneLabel", d.formatTone);
+      set("tTopicLabel", d.topic);
+      set("tWordsLabel", d.wordsLabel);
+      set("generateBtn", d.generate);
+      set("trySampleBtn", d.sample);
+      set("tabCard", d.tabCard);
+      set("tabCloze", d.tabCloze);
+      set("tabSentence", d.tabSentence);
+      set("summaryTitle", d.summaryTitle);
+      set("saveProgressBtn", d.save);
+      set("exportCsvBtn", d.csv);
+      set("backToWorkshopBtn", d.newStory);
+      set("thWord", d.thWord);
+      set("thStatus", d.thStatus);
+      set("thCloze", d.thCloze);
+      set("thDef", d.thDef);
+      document.getElementById("uiLangSelect").value = state.uiLang;
+      renderChips();
+      if (state.screen === "reader" && state.story) renderReader();
+      if (state.screen === "summary") renderSummary();
+    }
+
+    function setScreen(name) {
+      state.screen = name;
+      document.querySelectorAll(".screen").forEach(s => s.classList.toggle("active", s.dataset.screen === name));
+      document.querySelectorAll("[data-nav]").forEach(b => b.classList.toggle("active", b.dataset.nav === name));
+      if (name === "reader") renderReader();
+      if (name === "summary") renderSummary();
+      saveState();
+    }
+
+    function setTab(tab) {
+      state.activeTab = tab;
+      document.querySelectorAll("[data-tab]").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+      document.getElementById("panelCard").style.display = tab === "card" ? "block" : "none";
+      document.getElementById("panelCloze").style.display = tab === "cloze" ? "block" : "none";
+      document.getElementById("panelSentence").style.display = tab === "sentence" ? "block" : "none";
+      const storyCard = document.getElementById("storyCard");
+      const toggleBtn = document.getElementById("toggleBlurBtn");
+      const isCloze = tab === "cloze";
+      storyCard.classList.toggle("cloze-mode", isCloze && state.blurInCloze);
+      toggleBtn.style.display = isCloze ? "inline-block" : "none";
+      const d = I18N[state.uiLang] || I18N.en;
+      toggleBtn.textContent = state.blurInCloze ? d.revealContext : d.hideContext;
+      saveState();
+    }
+
+    function addWord(raw) {
+      const term = raw.trim().toLowerCase();
+      if (!term || state.words.length >= 15) return;
+      if (state.words.some(w => w.term.toLowerCase() === term)) return;
+      state.words.push({
+        id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random()),
+        term,
+        status: "New",
+        definition: LOCAL_DICT[term]?.def || "Local fallback definition (no external lookup for this term).",
+        synonym: LOCAL_DICT[term]?.syn || "—",
+        clozePassed: false
+      });
+      renderChips();
+      saveState();
+    }
+
+    function renderChips() {
+      const box = document.getElementById("chipsContainer");
+      box.innerHTML = "";
+      state.words.forEach(w => {
+        const el = document.createElement("span");
+        el.className = "chip";
+        el.innerHTML = `${escapeHtml(w.term)} <button title="Remove">×</button>`;
+        el.querySelector("button").onclick = () => {
+          state.words = state.words.filter(x => x.id !== w.id);
+          renderChips();
+          saveState();
+        };
+        box.appendChild(el);
+      });
+      const counter = document.getElementById("wordCounter");
+      counter.textContent = `${state.words.length} / 15` + (state.words.length < 5 ? " (5+ recommended)" : "");
+    }
+
+    function detectGrammarRadar(paragraphs) {
+      const full = paragraphs.join(" ");
+      const notes = [];
+      if (/\b(was|were|is|are|been)\s+\w+ed\b/i.test(full)) notes.push({ tag: "Passive", label: "Passive framing" });
+      if (/\bif\b[^.?!]*\b(would|could|might|had)\b/i.test(full)) notes.push({ tag: "Conditionals", label: "Conditional check" });
+      if (/\b(should|must|might|could)\s+have\b/i.test(full)) notes.push({ tag: "Modals", label: "Past/speculative modal" });
+      if (/\b(asked|explained|warned|noted)\s+that\b/i.test(full)) notes.push({ tag: "Reported", label: "Reported speech" });
+      return notes;
+    }
+
+    function trimStoryToWords(paragraphs, maxWords = MAX_STORY_WORDS) {
+      let remaining = maxWords;
+      const out = [];
+      for (const p of paragraphs) {
+        if (remaining <= 0) break;
+        const parts = String(p).trim().split(/\s+/).filter(Boolean);
+        if (parts.length <= remaining) {
+          out.push(p);
+          remaining -= parts.length;
+        } else {
+          out.push(parts.slice(0, remaining).join(" ") + "…");
+          remaining = 0;
+        }
+      }
+      return out;
+    }
+
+    function generateStoryLocal({ words, topic, level, format, tone, lang }) {
+      const terms = words.map(w => w.term);
+      const paragraphs = [];
+
+      const storyTemplates = {
+        realism: [
+          (a, b) => `A route change around ${topic} was introduced, and ${a} quickly became the main talking point${b ? ` once ${b} was factored into the schedule` : ""}.`,
+          (a, b) => `By noon, the notes on ${topic} were reviewed again, showing how ${a} shaped the next move${b ? ` ahead of ${b}` : ""}.`
+        ],
+        irony: [
+          (a, b) => `Naturally, the calmest plan for ${topic} unraveled the moment ${a} entered the chat${b ? `, turning ${b} into an unplanned ornament` : ""}.`,
+          (a, b) => `Everyone promised ${topic} would stay effortless, which is why ${a} arrived right on cue${b ? ` beside ${b}` : ""}.`
+        ],
+        thriller: [
+          (a, b) => `At 23:10 near ${topic}, a single clue pointed to ${a}—and if ${b || "the backup"} failed, the window would close.`,
+          (a, b) => `Nothing about ${topic} felt accidental once ${a} surfaced${b ? `, leaving ${b} as the only exit` : ""}.`
+        ]
+      };
+
+      const dialogueTemplates = [
+        (a, b) => `"If we skip ${a} on ${topic}, would the timing hold?" — "Only if ${b || "we"} stays untouched."`,
+        (a, b) => `"You still haven't explained ${a}." — "Because ${b || "the draft"} was rewritten before anyone read it."`
+      ];
+
+      const blogTemplates = [
+        (a, b) => `Field note (${level}): why ${a} keeps showing up in ${topic}${b ? `—and why ${b} rarely solves it alone` : ""}.`,
+        (a, b) => `What ${topic} actually teaches is that ${a} should be tested early${b ? `, before ${b} locks you in` : ""}.`
+      ];
+
+      for (let i = 0; i < terms.length; i += 2) {
+        const a = terms[i];
+        const b = terms[i + 1];
+        const idx = Math.floor(i / 2);
+        if (format === "dialogue") {
+          paragraphs.push(dialogueTemplates[idx % dialogueTemplates.length](a, b));
+        } else if (format === "blog") {
+          paragraphs.push(blogTemplates[idx % blogTemplates.length](a, b));
+        } else {
+          const pool = storyTemplates[tone] || storyTemplates.realism;
+          paragraphs.push(pool[idx % pool.length](a, b));
+        }
+      }
+
+      const cappedParagraphs = trimStoryToWords(paragraphs, MAX_STORY_WORDS);
+      const usedText = cappedParagraphs.join(" ").toLowerCase();
+      const extraWords = terms.filter(t => !new RegExp(escapeRegExp(t), "i").test(usedText));
+      const grammarRadar = detectGrammarRadar(cappedParagraphs);
+      return {
+        title: `${topic} (${level} · ${lang.slice(0, 2).toUpperCase()})`,
+        paragraphs: cappedParagraphs,
+        extraWords,
+        grammarRadar
+      };
+    }
+
+    async function fetchDefinition(wordObj, lang) {
+      if (!lang.startsWith("en")) return;
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 2500);
+      try {
+        const res = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(wordObj.term)}`, { signal: controller.signal });
+        clearTimeout(timer);
+        if (!res.ok) return;
+        const data = await res.json();
+        const def = data?.[0]?.meanings?.[0]?.definitions?.[0]?.definition;
+        const syn = data?.[0]?.meanings?.[0]?.synonyms?.[0];
+        if (def) wordObj.definition = def;
+        if (syn) wordObj.synonym = syn;
+        saveState();
+      } catch {
+        clearTimeout(timer);
+      }
+    }
+
+    function renderReader() {
+      if (!state.story) return;
+      const d = I18N[state.uiLang] || I18N.en;
+      document.getElementById("readerMeta").textContent = `${state.targetLang} · ${state.level} · ${state.format} · ${state.tone}`;
+      document.getElementById("storyTitle").textContent = state.story.title;
+
+      const body = document.getElementById("storyBody");
+      const terms = state.words.map(w => w.term);
+      const regex = terms.length ? new RegExp(`(${terms.map(escapeRegExp).join("|")})`, "gi") : null;
+
+      body.innerHTML = state.story.paragraphs.map(p => {
+        const safe = escapeHtml(p);
+        const highlighted = regex ? safe.replace(regex, m => `<span class="word-hit" data-term="${m.toLowerCase()}">${m}</span>`) : safe;
+        return `<p>${highlighted}</p>`;
+      }).join("");
+
+      body.querySelectorAll(".word-hit").forEach(span => {
+        const found = state.words.find(w => w.term.toLowerCase() === span.dataset.term);
+        if (found && found.id === state.selectedWordId) span.classList.add("selected");
+        span.onclick = () => selectWord(found?.id);
+      });
+
+      const extraBox = document.getElementById("extraWordsBox");
+      extraBox.textContent = state.story.extraWords?.length ? `Extra words: ${state.story.extraWords.join(", ")}` : "";
+
+      const radar = document.getElementById("grammarRadarBox");
+      if (state.story.grammarRadar?.length) {
+        radar.innerHTML = `<strong>${d.radarTitle}</strong><br>` + state.story.grammarRadar
+          .map(g => `<span class="badge" style="margin-right:6px; margin-top:6px; display:inline-block;">${g.tag}</span><span class="muted">${escapeHtml(g.label)}</span>`)
+          .join(" · ");
+      } else {
+        radar.innerHTML = `<strong>${d.radarTitle}</strong><div class="muted">${escapeHtml(d.radarEmpty)}</div>`;
+      }
+
+      if (!state.selectedWordId && state.words[0]) state.selectedWordId = state.words[0].id;
+      setTab(state.activeTab || "card");
+      renderCard();
+      renderCloze();
+      renderSentenceTab();
+    }
+
+    async function selectWord(id) {
+      if (!id) return;
+      state.selectedWordId = id;
+      const w = state.words.find(x => x.id === id);
+      if (w) await fetchDefinition(w, state.targetLang);
+      renderReader();
+      saveState();
+    }
+
+    function renderCard() {
+      const d = I18N[state.uiLang] || I18N.en;
+      const w = state.words.find(x => x.id === state.selectedWordId);
+      if (!w) return;
+      document.getElementById("cardTerm").textContent = w.term;
+      document.getElementById("cardSource").textContent = state.targetLang.startsWith("en") ? "dictionaryapi.dev + local fallback" : "local fallback (non-EN)";
+      document.getElementById("cardDef").textContent = w.definition;
+      document.getElementById("cardSyn").textContent = `${d.synonymPrefix}: ${w.synonym}`;
+
+      const row = document.getElementById("statusButtons");
+      row.innerHTML = "";
+      STATUSES.forEach(st => {
+        const btn = document.createElement("button");
+        btn.className = "status-btn" + (w.status === st ? " selected" : "");
+        btn.textContent = st;
+        btn.onclick = () => {
+          w.status = st;
+          renderCard();
+          saveState();
+        };
+        row.appendChild(btn);
+      });
+    }
+
+    function speakCurrent() {
+      const w = state.words.find(x => x.id === state.selectedWordId);
+      if (!w || !("speechSynthesis" in window)) return;
+      const utter = new SpeechSynthesisUtterance(w.term);
+      utter.lang = state.targetLang;
+      const voice = speechSynthesis.getVoices().find(v => v.lang.toLowerCase().startsWith(state.targetLang.slice(0, 2).toLowerCase()));
+      if (voice) utter.voice = voice;
+      speechSynthesis.cancel();
+      speechSynthesis.speak(utter);
+    }
+
+    function getWordSentence(term) {
+      return state.story?.paragraphs.find(p => new RegExp(escapeRegExp(term), "i").test(p)) || `They used ${term} carefully.`;
+    }
+
+    function renderCloze() {
+      if (!state.words.length) return;
+      const idx = state.clozeIndex % state.words.length;
+      const w = state.words[idx];
+      const para = getWordSentence(w.term);
+      const blanked = para.replace(new RegExp(escapeRegExp(w.term), "gi"), "_____");
+      document.getElementById("clozePrompt").textContent = `Target #${idx + 1} / ${state.words.length}`;
+      document.getElementById("clozeSentence").textContent = blanked;
+      document.getElementById("clozeInput").value = "";
+      document.getElementById("clozeFeedback").textContent = "";
+    }
+
+    function checkSentenceHeuristic(text) {
+      const trimmed = text.trim();
+      const tokens = trimmed.split(/\s+/).filter(Boolean);
+      const lower = trimmed.toLowerCase();
+      const matched = state.words.filter(w => {
+        const stem = w.term.length > 5 ? w.term.slice(0, -1) : w.term;
+        return new RegExp(`\\b${escapeRegExp(stem)}`, "i").test(lower);
+      });
+      const tips = [];
+      let score = 20;
+
+      if (matched.length >= 2) score += 30;
+      else tips.push("Use at least 2 target words from your current deck.");
+
+      if (tokens.length >= 6 && tokens.length <= 35) score += 20;
+      else tips.push("Keep length between 6 and 35 words.");
+
+      if (/^[A-ZА-ЯІЇЄҐŁÁÉÍÓÚ]/.test(trimmed) && /[.!?]$/.test(trimmed) && !/\s{2,}/.test(trimmed)) {
+        score += 15;
+      } else {
+        tips.push("Start with a capital letter, end with . ! ?, and avoid double spaces.");
+      }
+
+      if (/\bdid\s+\w+\s+(took|went|saw|came|did)\b/i.test(trimmed)) {
+        score -= 20;
+        tips.push("Avoid double past marking like 'did ... took' — use base verb after 'did'.");
+      }
+
+      if (/\b(\w+)\s+\1\b/i.test(trimmed)) {
+        score -= 10;
+        tips.push("Remove accidental repeated words.");
+      }
+
+      return { score: Math.max(0, Math.min(100, score)), matchedCount: matched.length, tips };
+    }
+
+    function renderSentenceTab() {
+      const targets = state.words.slice(0, 3).map(w => w.term).join(", ");
+      document.getElementById("sentTargets").textContent = `Aim for 2–3 target words (${targets || "—"})`;
+      document.getElementById("userSentenceInput").value = state.userSentence || "";
+      updateSentenceCounter();
+      if (state.sentenceReport) {
+        document.getElementById("sentenceFeedback").innerHTML =
+          `<div>Score: <strong>${state.sentenceReport.score}/100</strong> (${state.sentenceReport.matchedCount} matched)</div>` +
+          state.sentenceReport.tips.map(t => `<div class="muted">• ${escapeHtml(t)}</div>`).join("");
+      } else {
+        document.getElementById("sentenceFeedback").textContent = "";
+      }
+    }
+
+    function renderSummary() {
+      const d = I18N[state.uiLang] || I18N.en;
+      const counts = Object.fromEntries(STATUSES.map(s => [s, 0]));
+      state.words.forEach(w => { counts[w.status] = (counts[w.status] || 0) + 1; });
+      const clozeDone = state.words.filter(w => w.clozePassed).length;
+
+      document.getElementById("summaryStats").innerHTML = `
+        <div class="card"><strong>${counts.Speaking + counts.Recognizing}</strong><div class="muted">${escapeHtml(d.statusStat)}</div></div>
+        <div class="card"><strong>${clozeDone}/${state.words.length}</strong><div class="muted">${escapeHtml(d.clozeStat)}</div></div>
+        <div class="card"><strong>${state.sentenceReport ? state.sentenceReport.score + "/100" : "—"}</strong><div class="muted">${escapeHtml(d.sentStat)}</div></div>
+      `;
+      document.getElementById("summarySentence").textContent = state.userSentence
+        ? `${d.lastSent}: "${state.userSentence}"`
+        : d.noSent;
+
+      const tbody = document.getElementById("summaryTable");
+      tbody.innerHTML = state.words.map(w => `
+        <tr>
+          <td>${escapeHtml(w.term)}</td>
+          <td>${escapeHtml(w.status)}</td>
+          <td>${w.clozePassed ? "✓" : "—"}</td>
+          <td>${escapeHtml(w.definition)}</td>
+        </tr>
+      `).join("");
+    }
+
+    function exportCsv() {
+      const lines = ["word;sentence_with_blank;definition;status"];
+      state.words.forEach(w => {
+        const blank = getWordSentence(w.term).replace(new RegExp(escapeRegExp(w.term), "gi"), "_____");
+        const row = [w.term, blank, w.definition, w.status].map(v => `"${String(v).replace(/"/g, '""')}"`).join(";");
+        lines.push(row);
+      });
+      const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "mora-deck.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+    function escapeRegExp(str) {
+      return String(str).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    }
+
+    function resetSessionProgress() {
+      state.clozeIndex = 0;
+      state.clozeAttempts = {};
+      state.userSentence = "";
+      state.sentenceReport = null;
+      state.activeTab = "card";
+    }
+
+    document.querySelectorAll("[data-nav]").forEach(b => b.onclick = () => setScreen(b.dataset.nav));
+    document.getElementById("uiLangSelect").onchange = e => { state.uiLang = e.target.value; applyI18n(); saveState(); };
+    document.getElementById("wordInput").addEventListener("keydown", e => {
+      if (e.key === "Enter" || e.key === ",") {
+        e.preventDefault();
+        e.target.value.split(",").forEach(addWord);
+        e.target.value = "";
+      }
+    });
+
+    document.getElementById("trySampleBtn").onclick = () => {
+      const lang = document.getElementById("targetLang").value;
+      const sample = SAMPLES[lang] || SAMPLES["en-US"];
+      state.words = [];
+      resetSessionProgress();
+      sample.forEach(addWord);
+      document.getElementById("generateBtn").click();
+    };
+
+    document.getElementById("generateBtn").onclick = () => {
+      state.targetLang = document.getElementById("targetLang").value;
+      state.level = document.getElementById("levelSelect").value;
+      state.format = document.getElementById("formatSelect").value;
+      state.tone = document.getElementById("toneSelect").value;
+      state.topic = document.getElementById("topicCustom").value.trim() || document.getElementById("topicPreset").value;
+      if (!state.words.length) (SAMPLES[state.targetLang] || SAMPLES["en-US"]).slice(0, 5).forEach(addWord);
+      resetSessionProgress();
+      state.story = generateStoryLocal({ words: state.words, topic: state.topic, level: state.level, format: state.format, tone: state.tone, lang: state.targetLang });
+      state.selectedWordId = state.words[0]?.id || null;
+      setScreen("reader");
+    };
+
+    document.querySelectorAll("[data-tab]").forEach(btn => btn.onclick = () => setTab(btn.dataset.tab));
+    document.getElementById("toggleBlurBtn").onclick = () => {
+      state.blurInCloze = !state.blurInCloze;
+      setTab("cloze");
+    };
+
+    document.getElementById("speakBtn").onclick = speakCurrent;
+
+    document.getElementById("clozeCheckBtn").onclick = () => {
+      if (!state.words.length) return;
+      const w = state.words[state.clozeIndex % state.words.length];
+      const val = document.getElementById("clozeInput").value.trim().toLowerCase().replace(/[^\p{L}\p{N}-]+/gu, "");
+      const target = w.term.toLowerCase().replace(/[^\p{L}\p{N}-]+/gu, "");
+      const fb = document.getElementById("clozeFeedback");
+      const attempts = (state.clozeAttempts[w.id] || 0) + 1;
+      state.clozeAttempts[w.id] = attempts;
+
+      const isExactOrRoot = Boolean(val) && (val === target || (target.length >= 5 && val.startsWith(target.slice(0, -1)) && Math.abs(val.length - target.length) <= 2));
+      if (isExactOrRoot) {
+        w.clozePassed = true;
+        if (w.status === "New" || w.status === "Seen") w.status = "Recognizing";
+        fb.innerHTML = `<span class="ok-text">Match!</span> Status → ${escapeHtml(w.status)}`;
+        renderCard();
+        saveState();
+      } else if (attempts >= 2) {
+        fb.innerHTML = `<span class="warn-text">Attempt ${attempts}:</span> answer is <strong>${escapeHtml(w.term)}</strong>.`;
+      } else {
+        fb.innerHTML = `<span class="warn-text">Not quite (attempt 1/2).</span> Try again or click Hint.`;
+      }
+    };
+
+    document.getElementById("clozeHintBtn").onclick = () => {
+      if (!state.words.length) return;
+      const w = state.words[state.clozeIndex % state.words.length];
+      document.getElementById("clozeFeedback").textContent = `Hint: ${w.term.length} letters, starts with "${w.term.slice(0, 2)}..." — ${w.definition}`;
+    };
+    document.getElementById("clozeNextBtn").onclick = () => { state.clozeIndex += 1; renderCloze(); };
+
+    document.getElementById("userSentenceInput").addEventListener("input", updateSentenceCounter);
+
+    document.getElementById("checkSentenceBtn").onclick = () => {
+      const raw = document.getElementById("userSentenceInput").value;
+      if (countWords(raw) > MAX_SENTENCE_WORDS) {
+        state.userSentence = raw;
+        state.sentenceReport = null;
+        document.getElementById("sentenceFeedback").innerHTML =
+          `<span class="warn-text">Limit exceeded: max ${MAX_SENTENCE_WORDS} words (${countWords(raw)} entered).</span>`;
+        updateSentenceCounter();
+        return;
+      }
+      state.userSentence = raw;
+      state.sentenceReport = checkSentenceHeuristic(state.userSentence);
+      renderSentenceTab();
+      saveState();
+    };
+
+    document.getElementById("saveProgressBtn").onclick = () => {
+      saveState();
+      showToast((I18N[state.uiLang] || I18N.en).savedToast);
+    };
+    document.getElementById("exportCsvBtn").onclick = exportCsv;
+    document.getElementById("backToWorkshopBtn").onclick = () => setScreen("workshop");
+
+    const syncOnline = () => { document.getElementById("offlineBadge").style.display = navigator.onLine ? "none" : "inline-block"; };
+    window.addEventListener("online", syncOnline);
+    window.addEventListener("offline", syncOnline);
+    syncOnline();
+const AI_CFG = {
+      enabled: false,
+      endpoint: "https://api.openai.com/v1/chat/completions",
+      model: "gpt-4o-mini",
+      apiKey: ""
+    };
+
+    function syncAiUi() {
+      const toggle = document.getElementById("useAiToggle");
+      const ep = document.getElementById("aiEndpointInput");
+      const mdl = document.getElementById("aiModelInput");
+      const key = document.getElementById("aiKeyInput");
+      const status = document.getElementById("aiStatusText");
+      if (!toggle || !status) return;
+      toggle.checked = AI_CFG.enabled;
+      ep.value = AI_CFG.endpoint;
+      mdl.value = AI_CFG.model;
+      key.value = AI_CFG.apiKey;
+      status.textContent = (AI_CFG.enabled && AI_CFG.apiKey.trim())
+        ? `Mode: Live LLM (${AI_CFG.model})`
+        : "Mode: Local fallback (offline-safe)";
+    }
+
+    async function callAiJson(systemPrompt, userPrompt) {
+      if (!AI_CFG.enabled || !AI_CFG.apiKey.trim() || !AI_CFG.endpoint.trim()) return null;
+      const ctrl = new AbortController();
+      const t = setTimeout(() => ctrl.abort(), 12000);
+      try {
+        const res = await fetch(AI_CFG.endpoint.trim(), {
+          method: "POST",
+          signal: ctrl.signal,
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${AI_CFG.apiKey.trim()}`
+          },
+          body: JSON.stringify({
+            model: AI_CFG.model.trim() || "gpt-4o-mini",
+            temperature: 0.5,
+            response_format: { type: "json_object" },
+            messages: [
+              { role: "system", content: systemPrompt },
+              { role: "user", content: userPrompt }
+            ]
+          })
+        });
+        clearTimeout(t);
+        if (!res.ok) return null;
+        const data = await res.json();
+        const raw = data?.choices?.[0]?.message?.content;
+        return raw ? JSON.parse(raw) : null;
+      } catch {
+        clearTimeout(t);
+        return null;
+      }
+    }
+
+    async function generateStorySmart(params) {
+      const ai = await callAiJson(
+        "You are a language tutor engine. Return strict JSON: {\"title\": string, \"paragraphs\": string[], \"grammarRadar\": [{\"tag\": string, \"label\": string}]}",
+        `Target lang: ${params.lang}, CEFR: ${params.level}, format: ${params.format}, tone: ${params.tone}, topic: ${params.topic}, words: ${params.words.map(w => w.term).join(", ")}. Keep total <= 100 words and weave target words naturally.`
+      );
+      if (ai && Array.isArray(ai.paragraphs) && ai.paragraphs.length) {
+        const capped = trimStoryToWords(ai.paragraphs, MAX_STORY_WORDS);
+        const usedText = capped.join(" ").toLowerCase();
+        const extraWords = params.words.map(w => w.term).filter(t => !new RegExp(escapeRegExp(t), "i").test(usedText));
+        return {
+          title: String(ai.title || `${params.topic} (${params.level})`),
+          paragraphs: capped,
+          extraWords,
+          grammarRadar: Array.isArray(ai.grammarRadar) && ai.grammarRadar.length ? ai.grammarRadar : detectGrammarRadar(capped)
+        };
+      }
+      return generateStoryLocal(params);
+    }
+
+    async function evaluateSentenceSmart(text) {
+      const local = checkSentenceHeuristic(text);
+      const ai = await callAiJson(
+        "Evaluate a learner sentence. Return strict JSON: {\"score\": number, \"feedback\": string, \"correction\": string}",
+        `Targets: ${state.words.map(w => w.term).join(", ")}. Sentence: ${text}`
+      );
+      if (ai && typeof ai.score === "number") {
+        return {
+          score: Math.max(0, Math.min(100, Math.round(ai.score))),
+          matchedCount: local.matchedCount,
+          tips: [ai.feedback, ai.correction && `Fix: ${ai.correction}`, ...local.tips].filter(Boolean)
+        };
+      }
+      return local;
+    }
+
+    document.getElementById("useAiToggle")?.addEventListener("change", e => { AI_CFG.enabled = e.target.checked; syncAiUi(); });
+    document.getElementById("aiEndpointInput")?.addEventListener("input", e => { AI_CFG.endpoint = e.target.value; });
+    document.getElementById("aiModelInput")?.addEventListener("input", e => { AI_CFG.model = e.target.value; syncAiUi(); });
+    document.getElementById("aiKeyInput")?.addEventListener("input", e => { AI_CFG.apiKey = e.target.value; syncAiUi(); });
+
+    const origGenerateClick = document.getElementById("generateBtn").onclick;
+    document.getElementById("generateBtn").onclick = async () => {
+      state.targetLang = document.getElementById("targetLang").value;
+      state.level = document.getElementById("levelSelect").value;
+      state.format = document.getElementById("formatSelect").value;
+      state.tone = document.getElementById("toneSelect").value;
+      state.topic = document.getElementById("topicCustom").value.trim() || document.getElementById("topicPreset").value;
+      if (!state.words.length) (SAMPLES[state.targetLang] || SAMPLES["en-US"]).slice(0, 5).forEach(addWord);
+      resetSessionProgress();
+      showToast(AI_CFG.enabled && AI_CFG.apiKey ? "Generating with AI..." : "Generating locally...");
+      state.story = await generateStorySmart({
+        words: state.words, topic: state.topic, level: state.level,
+        format: state.format, tone: state.tone, lang: state.targetLang
+      });
+      state.selectedWordId = state.words[0]?.id || null;
+      setScreen("reader");
+    };
+
+    document.getElementById("checkSentenceBtn").onclick = async () => {
+      const raw = document.getElementById("userSentenceInput").value;
+      if (countWords(raw) > MAX_SENTENCE_WORDS) {
+        state.userSentence = raw;
+        state.sentenceReport = null;
+        document.getElementById("sentenceFeedback").innerHTML =
+          `<span class="warn-text">Limit exceeded: max ${MAX_SENTENCE_WORDS} words (${countWords(raw)} entered).</span>`;
+        updateSentenceCounter();
+        return;
+      }
+      state.userSentence = raw;
+      state.sentenceReport = await evaluateSentenceSmart(state.userSentence);
+      renderSentenceTab();
+      saveState();
+    };
+
+    syncAiUi();
+    applyI18n();
+    renderChips();
+    if (state.story) setScreen(state.screen);
+
+    (() => {
+      const wordInput = document.getElementById("wordInput");
+      if (!wordInput) return;
+
+      function ingestWords(raw) {
+        if (!raw || typeof addWord !== "function") return;
+        raw
+          .split(/[\s,;]+/u)
+          .map(s => s.trim())
+          .filter(Boolean)
+          .forEach(addWord);
+        syncCounterWarn();
+      }
+
+      function syncCounterWarn() {
+        const counter = document.getElementById("wordCounter");
+        if (!counter || !Array.isArray(state?.words)) return;
+        counter.classList.toggle("word-counter-warn", state.words.length > 0 && state.words.length < 5);
+      }
+
+      wordInput.addEventListener("paste", e => {
+        const text = e.clipboardData?.getData("text");
+        if (!text) return;
+        e.preventDefault();
+        ingestWords(text);
+        wordInput.value = "";
+      });
+
+      wordInput.addEventListener("keyup", e => {
+        if (e.key === " " && wordInput.value.trim().includes(" ")) {
+          ingestWords(wordInput.value);
+          wordInput.value = "";
+        }
+      });
+
+      const generateBtn = document.getElementById("generateBtn");
+      generateBtn?.addEventListener("click", () => {
+        syncCounterWarn();
+        if (Array.isArray(state?.words) && state.words.length > 0 && state.words.length < 5 && typeof showToast === "function") {
+          showToast("Tip: 5+ words give a fuller story & Cloze set.");
+        }
+      }, true);
+
+      const chipsContainer = document.getElementById("chipsContainer");
+      if (chipsContainer && typeof MutationObserver !== "undefined") {
+        new MutationObserver(syncCounterWarn).observe(chipsContainer, { childList: true });
+      }
+      syncCounterWarn();
+    })();
+  </script>
+</body>
+</html>
