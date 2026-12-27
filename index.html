@@ -1,13 +1,13 @@
-&lt;!doctype html&gt;
-&lt;html lang=&quot;en&quot;&gt;
-&lt;head&gt;
-  &lt;meta charset=&quot;UTF-8&quot; /&gt;
-  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot; /&gt;
-  &lt;title&gt;Mora&lt;/title&gt;
-  &lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot; /&gt;
-  &lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.gstatic.com&quot; crossorigin /&gt;
-  &lt;link href=&quot;https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Lora:ital,wght@0,500;0,600;1,400&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&amp;display=swap&quot; rel=&quot;stylesheet&quot; /&gt;
-  &lt;style&gt;
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mora</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <style>
     :root {
       --bg: #F6EFE4;
       --surface: #EFE3D2;
@@ -247,69 +247,69 @@
       border: 1px dashed var(--border);
       color: var(--muted);
     }
-  &lt;/style&gt;
-&lt;/head&gt;
-&lt;body&gt;
-  &lt;header&gt;
-    &lt;div class=&quot;brand&quot;&gt;
-      &lt;span class=&quot;brand-name&quot;&gt;Mora&lt;/span&gt;
-      &lt;span class=&quot;badge&quot; id=&quot;offlineBadge&quot; style=&quot;display:none;&quot;&gt;Offline&lt;/span&gt;
-    &lt;/div&gt;
-    &lt;div class=&quot;nav-group&quot;&gt;
-      &lt;select id=&quot;uiLangSelect&quot; aria-label=&quot;Interface language&quot;&gt;
-        &lt;option value=&quot;en&quot;&gt;UI: English&lt;/option&gt;
-        &lt;option value=&quot;uk&quot;&gt;UI: Українська&lt;/option&gt;
-        &lt;option value=&quot;es&quot;&gt;UI: Español&lt;/option&gt;
-        &lt;option value=&quot;pl&quot;&gt;UI: Polski&lt;/option&gt;
-      &lt;/select&gt;
-      &lt;button data-nav=&quot;workshop&quot; class=&quot;active&quot; id=&quot;navWorkshop&quot; type=&quot;button&quot;&gt;Workshop&lt;/button&gt;
-      &lt;button data-nav=&quot;reader&quot; id=&quot;navReader&quot; type=&quot;button&quot;&gt;Reader&lt;/button&gt;
-      &lt;button data-nav=&quot;summary&quot; id=&quot;navSummary&quot; type=&quot;button&quot;&gt;Summary&lt;/button&gt;
-    &lt;/div&gt;
-  &lt;/header&gt;
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="brand-name">Mora</span>
+      <span class="badge" id="offlineBadge" style="display:none;">Offline</span>
+    </div>
+    <div class="nav-group">
+      <select id="uiLangSelect" aria-label="Interface language">
+        <option value="en">UI: English</option>
+        <option value="uk">UI: Українська</option>
+        <option value="es">UI: Español</option>
+        <option value="pl">UI: Polski</option>
+      </select>
+      <button data-nav="workshop" class="active" id="navWorkshop" type="button">Workshop</button>
+      <button data-nav="reader" id="navReader" type="button">Reader</button>
+      <button data-nav="summary" id="navSummary" type="button">Summary</button>
+    </div>
+  </header>
 
-  &lt;main&gt;
-    &lt;section class=&quot;screen active&quot; data-screen=&quot;workshop&quot;&gt;
-      &lt;div class=&quot;card&quot;&gt;
-        &lt;h1 id=&quot;tWorkshopTitle&quot;&gt;Workshop&lt;/h1&gt;
-        &lt;div class=&quot;grid-3&quot;&gt;
-          &lt;div&gt;
-            &lt;label class=&quot;muted&quot; for=&quot;targetLang&quot; id=&quot;tTargetLangLabel&quot;&gt;Target language&lt;/label&gt;
-            &lt;select id=&quot;targetLang&quot; style=&quot;width:100%; padding:8px; margin-top:4px;&quot;&gt;
-              &lt;option value=&quot;en-US&quot;&gt;English (en-US)&lt;/option&gt;
-              &lt;option value=&quot;es-ES&quot;&gt;Español (es-ES)&lt;/option&gt;
-              &lt;option value=&quot;pl-PL&quot;&gt;Polski (pl-PL)&lt;/option&gt;
-              &lt;option value=&quot;it-IT&quot;&gt;Italiano (it-IT)&lt;/option&gt;
-              &lt;option value=&quot;fr-FR&quot;&gt;Français (fr-FR)&lt;/option&gt;
-              &lt;option value=&quot;de-DE&quot;&gt;Deutsch (de-DE)&lt;/option&gt;
-              &lt;option value=&quot;uk-UA&quot;&gt;Українська (uk-UA)&lt;/option&gt;
-            &lt;/select&gt;
-          &lt;/div&gt;
-          &lt;div&gt;
-            &lt;label class=&quot;muted&quot; for=&quot;levelSelect&quot; id=&quot;tLevelLabel&quot;&gt;Level&lt;/label&gt;
-            &lt;select id=&quot;levelSelect&quot; style=&quot;width:100%; padding:8px; margin-top:4px;&quot;&gt;
-              &lt;option value=&quot;A2&quot;&gt;A2&lt;/option&gt;
-              &lt;option value=&quot;B1&quot;&gt;B1&lt;/option&gt;
-              &lt;option value=&quot;B2&quot; selected&gt;B2&lt;/option&gt;
-              &lt;option value=&quot;C1&quot;&gt;C1&lt;/option&gt;
-            &lt;/select&gt;
-          &lt;/div&gt;
-          &lt;div&gt;
-            &lt;label class=&quot;muted&quot; for=&quot;formatSelect&quot; id=&quot;tFormatToneLabel&quot;&gt;Format &amp;amp; Tone&lt;/label&gt;
-            &lt;div style=&quot;display:flex; gap:8px; margin-top:4px;&quot;&gt;
-              &lt;select id=&quot;formatSelect&quot; style=&quot;flex:1; padding:8px;&quot;&gt;
-                &lt;option value=&quot;story&quot;&gt;Story&lt;/option&gt;
-                &lt;option value=&quot;dialogue&quot;&gt;Dialogue&lt;/option&gt;
-                &lt;option value=&quot;blog&quot;&gt;Blog&lt;/option&gt;
-              &lt;/select&gt;
-              &lt;select id=&quot;toneSelect&quot; style=&quot;flex:1; padding:8px;&quot;&gt;
-                &lt;option value=&quot;irony&quot;&gt;Irony&lt;/option&gt;
-                &lt;option value=&quot;thriller&quot;&gt;Thriller&lt;/option&gt;
-                &lt;option value=&quot;realism&quot; selected&gt;Realism&lt;/option&gt;
-              &lt;/select&gt;
-            &lt;/div&gt;
-          &lt;/div&gt;
-        &lt;/div&gt;
+  <main>
+    <section class="screen active" data-screen="workshop">
+      <div class="card">
+        <h1 id="tWorkshopTitle">Workshop</h1>
+        <div class="grid-3">
+          <div>
+            <label class="muted" for="targetLang" id="tTargetLangLabel">Target language</label>
+            <select id="targetLang" style="width:100%; padding:8px; margin-top:4px;">
+              <option value="en-US">English (en-US)</option>
+              <option value="es-ES">Español (es-ES)</option>
+              <option value="pl-PL">Polski (pl-PL)</option>
+              <option value="it-IT">Italiano (it-IT)</option>
+              <option value="fr-FR">Français (fr-FR)</option>
+              <option value="de-DE">Deutsch (de-DE)</option>
+              <option value="uk-UA">Українська (uk-UA)</option>
+            </select>
+          </div>
+          <div>
+            <label class="muted" for="levelSelect" id="tLevelLabel">Level</label>
+            <select id="levelSelect" style="width:100%; padding:8px; margin-top:4px;">
+              <option value="A2">A2</option>
+              <option value="B1">B1</option>
+              <option value="B2" selected>B2</option>
+              <option value="C1">C1</option>
+            </select>
+          </div>
+          <div>
+            <label class="muted" for="formatSelect" id="tFormatToneLabel">Format &amp; Tone</label>
+            <div style="display:flex; gap:8px; margin-top:4px;">
+              <select id="formatSelect" style="flex:1; padding:8px;">
+                <option value="story">Story</option>
+                <option value="dialogue">Dialogue</option>
+                <option value="blog">Blog</option>
+              </select>
+              <select id="toneSelect" style="flex:1; padding:8px;">
+                <option value="irony">Irony</option>
+                <option value="thriller">Thriller</option>
+                <option value="realism" selected>Realism</option>
+              </select>
+            </div>
+          </div>
+        </div>
 
         <div class="grid-2" style="margin-top:14px;">
           <div>
@@ -435,13 +435,13 @@
         </div>
       </div>
     </section>
-  &lt;/main&gt;
+  </main>
 
-  &lt;div class=&quot;toast&quot; id=&quot;toast&quot; role=&quot;status&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  &lt;script&gt;
-    const STORAGE_KEY = &quot;mora_state_v3&quot;;
-    const STATUSES = [&quot;New&quot;, &quot;Seen&quot;, &quot;Recognizing&quot;, &quot;Speaking&quot;];
+  <script>
+    const STORAGE_KEY = "mora_state_v3";
+    const STATUSES = ["New", "Seen", "Recognizing", "Speaking"];
     const MIN_RECOMMENDED_WORDS = 5;
     const MAX_WORDS = 15;
     const MAX_STORY_WORDS = 100;
@@ -449,178 +449,178 @@
 
     const I18N = {
       en: {
-        workshopTitle: &quot;Workshop&quot;, targetLang: &quot;Target language&quot;, level: &quot;Level&quot;, formatTone: &quot;Format &amp; Tone&quot;,
-        topic: &quot;Topic preset or custom&quot;, wordsLabel: &quot;Words (5–15, Enter, comma, semicolon, or paste)&quot;,
-        storyCap: &quot;Story limit: up to 100 words&quot;, clearWords: &quot;Clear words&quot;,
-        workshop: &quot;Workshop&quot;, reader: &quot;Reader&quot;, summary: &quot;Summary&quot;, generate: &quot;Create story&quot;, sample: &quot;Try sample&quot;,
-        tabCard: &quot;Word card&quot;, tabCloze: &quot;Cloze Test&quot;, tabSentence: &quot;My sentence&quot;,
-        summaryTitle: &quot;Summary&quot;, save: &quot;Save progress&quot;, csv: &quot;Download mora-deck.csv&quot;, newStory: &quot;New story&quot;,
-        savedToast: &quot;Saved to localStorage.&quot;, synonymPrefix: &quot;Synonym&quot;, clozeStat: &quot;Cloze passed&quot;,
-        sentStat: &quot;Sentence check&quot;, statusStat: &quot;Recognizing / Speaking&quot;, radarTitle: &quot;Grammar Radar&quot;,
-        radarEmpty: &quot;No passive, conditional, or modal patterns detected in this draft.&quot;,
-        revealContext: &quot;Reveal context&quot;, hideContext: &quot;Hide context&quot;, lastSent: &quot;Last sentence&quot;, noSent: &quot;No custom sentence yet.&quot;,
-        thWord: &quot;Word&quot;, thStatus: &quot;Status&quot;, thCloze: &quot;Cloze&quot;, thDef: &quot;Definition&quot;,
-        aiTitle: &quot;AI Engine (optional)&quot;, useAi: &quot;Use LLM API&quot;,
-        modeLocal: &quot;Mode: Local fallback (offline-ready)&quot;,
-        modeLocalNoKey: &quot;Mode: Local fallback (API key missing)&quot;,
-        modeLive: &quot;Mode: Live LLM&quot;,
-        emptyChips: &quot;No words added yet. Type a word and press Enter or click Try sample.&quot;,
-        emptyReader: &quot;Add words in Workshop and click Create story to open the Reader.&quot;,
-        emptyDeck: &quot;Add words in Workshop first to export a deck.&quot;,
-        defaultDef: &quot;Target word in your current story context.&quot;,
-        defaultSyn: &quot;—&quot;,
-        sourceLocal: &quot;Source: Local dictionary&quot;,
-        sourceDefault: &quot;Source: Local fallback&quot;,
-        sourceApi: &quot;Source: dictionaryapi.dev&quot;,
-        generatingLocal: &quot;Generating story locally...&quot;,
-        generatingAi: &quot;Generating story with LLM...&quot;,
-        aiFallbackToast: &quot;Using local fallback&quot;,
-        maxWordsToast: &quot;Maximum 15 words reached.&quot;,
-        addOneToast: &quot;Add at least 1 word first.&quot;,
-        recommendedToast: &quot;Tip: 5–15 words give the richest story.&quot;
+        workshopTitle: "Workshop", targetLang: "Target language", level: "Level", formatTone: "Format & Tone",
+        topic: "Topic preset or custom", wordsLabel: "Words (5–15, Enter, comma, semicolon, or paste)",
+        storyCap: "Story limit: up to 100 words", clearWords: "Clear words",
+        workshop: "Workshop", reader: "Reader", summary: "Summary", generate: "Create story", sample: "Try sample",
+        tabCard: "Word card", tabCloze: "Cloze Test", tabSentence: "My sentence",
+        summaryTitle: "Summary", save: "Save progress", csv: "Download mora-deck.csv", newStory: "New story",
+        savedToast: "Saved to localStorage.", synonymPrefix: "Synonym", clozeStat: "Cloze passed",
+        sentStat: "Sentence check", statusStat: "Recognizing / Speaking", radarTitle: "Grammar Radar",
+        radarEmpty: "No passive, conditional, or modal patterns detected in this draft.",
+        revealContext: "Reveal context", hideContext: "Hide context", lastSent: "Last sentence", noSent: "No custom sentence yet.",
+        thWord: "Word", thStatus: "Status", thCloze: "Cloze", thDef: "Definition",
+        aiTitle: "AI Engine (optional)", useAi: "Use LLM API",
+        modeLocal: "Mode: Local fallback (offline-ready)",
+        modeLocalNoKey: "Mode: Local fallback (API key missing)",
+        modeLive: "Mode: Live LLM",
+        emptyChips: "No words added yet. Type a word and press Enter or click Try sample.",
+        emptyReader: "Add words in Workshop and click Create story to open the Reader.",
+        emptyDeck: "Add words in Workshop first to export a deck.",
+        defaultDef: "Target word in your current story context.",
+        defaultSyn: "—",
+        sourceLocal: "Source: Local dictionary",
+        sourceDefault: "Source: Local fallback",
+        sourceApi: "Source: dictionaryapi.dev",
+        generatingLocal: "Generating story locally...",
+        generatingAi: "Generating story with LLM...",
+        aiFallbackToast: "Using local fallback",
+        maxWordsToast: "Maximum 15 words reached.",
+        addOneToast: "Add at least 1 word first.",
+        recommendedToast: "Tip: 5–15 words give the richest story."
       },
       uk: {
-        workshopTitle: &quot;Майстерня&quot;, targetLang: &quot;Мова вивчення&quot;, level: &quot;Рівень&quot;, formatTone: &quot;Формат і тон&quot;,
-        topic: &quot;Тема або свій варіант&quot;, wordsLabel: &quot;Слова (5–15, Enter, кома, крапка з комою або вставка)&quot;,
-        storyCap: &quot;Ліміт історії: до 100 слів&quot;, clearWords: &quot;Очистити слова&quot;,
-        workshop: &quot;Майстерня&quot;, reader: &quot;Читалка&quot;, summary: &quot;Зведення&quot;, generate: &quot;Створити історію&quot;, sample: &quot;Спробувати приклад&quot;,
-        tabCard: &quot;Картка слова&quot;, tabCloze: &quot;Пропуски&quot;, tabSentence: &quot;Моє речення&quot;,
-        summaryTitle: &quot;Зведення&quot;, save: &quot;Зберегти прогрес&quot;, csv: &quot;Завантажити mora-deck.csv&quot;, newStory: &quot;Нова історія&quot;,
-        savedToast: &quot;Збережено в localStorage.&quot;, synonymPrefix: &quot;Синонім&quot;, clozeStat: &quot;Пропусків пройдено&quot;,
-        sentStat: &quot;Перевірка речення&quot;, statusStat: &quot;Упізнаю / У мовленні&quot;, radarTitle: &quot;Grammar Radar&quot;,
-        radarEmpty: &quot;У цьому тексті не знайдено пасиву, умовних чи модальних конструкцій.&quot;,
-        revealContext: &quot;Показати контекст&quot;, hideContext: &quot;Сховати контекст&quot;, lastSent: &quot;Останнє речення&quot;, noSent: &quot;Речення ще немає.&quot;,
-        thWord: &quot;Слово&quot;, thStatus: &quot;Статус&quot;, thCloze: &quot;Пропуск&quot;, thDef: &quot;Визначення&quot;,
-        aiTitle: &quot;AI Engine (опціонально)&quot;, useAi: &quot;Використовувати LLM API&quot;,
-        modeLocal: &quot;Режим: локальний фолбэк (працює офлайн)&quot;,
-        modeLocalNoKey: &quot;Режим: локальний фолбэк (немає API-ключа)&quot;,
-        modeLive: &quot;Режим: Live LLM&quot;,
-        emptyChips: &quot;Слів ще немає. Введіть слово та натисніть Enter або «Спробувати приклад».&quot;,
-        emptyReader: &quot;Додайте слова в Майстерні та натисніть «Створити історію».&quot;,
-        emptyDeck: &quot;Спершу додайте слова, щоб експортувати CSV.&quot;,
-        defaultDef: &quot;Цільове слово в контексті вашої історії.&quot;,
-        defaultSyn: &quot;—&quot;,
-        sourceLocal: &quot;Джерело: локальний словник&quot;,
-        sourceDefault: &quot;Джерело: локальний фолбэк&quot;,
-        sourceApi: &quot;Джерело: dictionaryapi.dev&quot;,
-        generatingLocal: &quot;Генеруємо історію локально...&quot;,
-        generatingAi: &quot;Генеруємо історію через LLM...&quot;,
-        aiFallbackToast: &quot;Перехід на локальний фолбэк&quot;,
-        maxWordsToast: &quot;Досягнуто ліміт у 15 слів.&quot;,
-        addOneToast: &quot;Спершу додайте хоча б 1 слово.&quot;,
-        recommendedToast: &quot;Порада: 5–15 слів дають кращу історію.&quot;
+        workshopTitle: "Майстерня", targetLang: "Мова вивчення", level: "Рівень", formatTone: "Формат і тон",
+        topic: "Тема або свій варіант", wordsLabel: "Слова (5–15, Enter, кома, крапка з комою або вставка)",
+        storyCap: "Ліміт історії: до 100 слів", clearWords: "Очистити слова",
+        workshop: "Майстерня", reader: "Читалка", summary: "Зведення", generate: "Створити історію", sample: "Спробувати приклад",
+        tabCard: "Картка слова", tabCloze: "Пропуски", tabSentence: "Моє речення",
+        summaryTitle: "Зведення", save: "Зберегти прогрес", csv: "Завантажити mora-deck.csv", newStory: "Нова історія",
+        savedToast: "Збережено в localStorage.", synonymPrefix: "Синонім", clozeStat: "Пропусків пройдено",
+        sentStat: "Перевірка речення", statusStat: "Упізнаю / У мовленні", radarTitle: "Grammar Radar",
+        radarEmpty: "У цьому тексті не знайдено пасиву, умовних чи модальних конструкцій.",
+        revealContext: "Показати контекст", hideContext: "Сховати контекст", lastSent: "Останнє речення", noSent: "Речення ще немає.",
+        thWord: "Слово", thStatus: "Статус", thCloze: "Пропуск", thDef: "Визначення",
+        aiTitle: "AI Engine (опціонально)", useAi: "Використовувати LLM API",
+        modeLocal: "Режим: локальний фолбэк (працює офлайн)",
+        modeLocalNoKey: "Режим: локальний фолбэк (немає API-ключа)",
+        modeLive: "Режим: Live LLM",
+        emptyChips: "Слів ще немає. Введіть слово та натисніть Enter або «Спробувати приклад».",
+        emptyReader: "Додайте слова в Майстерні та натисніть «Створити історію».",
+        emptyDeck: "Спершу додайте слова, щоб експортувати CSV.",
+        defaultDef: "Цільове слово в контексті вашої історії.",
+        defaultSyn: "—",
+        sourceLocal: "Джерело: локальний словник",
+        sourceDefault: "Джерело: локальний фолбэк",
+        sourceApi: "Джерело: dictionaryapi.dev",
+        generatingLocal: "Генеруємо історію локально...",
+        generatingAi: "Генеруємо історію через LLM...",
+        aiFallbackToast: "Перехід на локальний фолбэк",
+        maxWordsToast: "Досягнуто ліміт у 15 слів.",
+        addOneToast: "Спершу додайте хоча б 1 слово.",
+        recommendedToast: "Порада: 5–15 слів дають кращу історію."
       },
       es: {
-        workshopTitle: &quot;Taller&quot;, targetLang: &quot;Idioma objetivo&quot;, level: &quot;Nivel&quot;, formatTone: &quot;Formato y tono&quot;,
-        topic: &quot;Tema predefinido o propio&quot;, wordsLabel: &quot;Palabras (5–15, Enter, coma, punto y coma o pegar)&quot;,
-        storyCap: &quot;Límite de historia: hasta 100 palabras&quot;, clearWords: &quot;Limpiar palabras&quot;,
-        workshop: &quot;Taller&quot;, reader: &quot;Lector&quot;, summary: &quot;Resumen&quot;, generate: &quot;Crear historia&quot;, sample: &quot;Probar ejemplo&quot;,
-        tabCard: &quot;Ficha&quot;, tabCloze: &quot;Huecos&quot;, tabSentence: &quot;Mi oración&quot;,
-        summaryTitle: &quot;Resumen&quot;, save: &quot;Guardar progreso&quot;, csv: &quot;Descargar mora-deck.csv&quot;, newStory: &quot;Nueva historia&quot;,
-        savedToast: &quot;Guardado en localStorage.&quot;, synonymPrefix: &quot;Sinónimo&quot;, clozeStat: &quot;Huecos resueltos&quot;,
-        sentStat: &quot;Revisión de oración&quot;, statusStat: &quot;Reconozco / Hablo&quot;, radarTitle: &quot;Grammar Radar&quot;,
-        radarEmpty: &quot;No se detectaron patrones pasivos, condicionales o modales en este borrador.&quot;,
-        revealContext: &quot;Mostrar contexto&quot;, hideContext: &quot;Ocultar contexto&quot;, lastSent: &quot;Última oración&quot;, noSent: &quot;Aún no hay oración.&quot;,
-        thWord: &quot;Palabra&quot;, thStatus: &quot;Estado&quot;, thCloze: &quot;Hueco&quot;, thDef: &quot;Definición&quot;,
-        aiTitle: &quot;Motor IA (opcional)&quot;, useAi: &quot;Usar LLM API&quot;,
-        modeLocal: &quot;Modo: local de respaldo (sin conexión)&quot;,
-        modeLocalNoKey: &quot;Modo: local de respaldo (falta clave API)&quot;,
-        modeLive: &quot;Modo: Live LLM&quot;,
-        emptyChips: &quot;Aún no hay palabras. Escribe una y pulsa Enter o Probar ejemplo.&quot;,
-        emptyReader: &quot;Añade palabras en Taller y pulsa Crear historia.&quot;,
-        emptyDeck: &quot;Añade palabras primero para exportar el CSV.&quot;,
-        defaultDef: &quot;Palabra objetivo en el contexto de tu historia.&quot;,
-        defaultSyn: &quot;—&quot;,
-        sourceLocal: &quot;Fuente: diccionario local&quot;,
-        sourceDefault: &quot;Fuente: respaldo local&quot;,
-        sourceApi: &quot;Fuente: dictionaryapi.dev&quot;,
-        generatingLocal: &quot;Generando historia localmente...&quot;,
-        generatingAi: &quot;Generando historia con LLM...&quot;,
-        aiFallbackToast: &quot;Usando respaldo local&quot;,
-        maxWordsToast: &quot;Límite de 15 palabras alcanzado.&quot;,
-        addOneToast: &quot;Añade al menos 1 palabra.&quot;,
-        recommendedToast: &quot;Consejo: 5–15 palabras funcionan mejor.&quot;
+        workshopTitle: "Taller", targetLang: "Idioma objetivo", level: "Nivel", formatTone: "Formato y tono",
+        topic: "Tema predefinido o propio", wordsLabel: "Palabras (5–15, Enter, coma, punto y coma o pegar)",
+        storyCap: "Límite de historia: hasta 100 palabras", clearWords: "Limpiar palabras",
+        workshop: "Taller", reader: "Lector", summary: "Resumen", generate: "Crear historia", sample: "Probar ejemplo",
+        tabCard: "Ficha", tabCloze: "Huecos", tabSentence: "Mi oración",
+        summaryTitle: "Resumen", save: "Guardar progreso", csv: "Descargar mora-deck.csv", newStory: "Nueva historia",
+        savedToast: "Guardado en localStorage.", synonymPrefix: "Sinónimo", clozeStat: "Huecos resueltos",
+        sentStat: "Revisión de oración", statusStat: "Reconozco / Hablo", radarTitle: "Grammar Radar",
+        radarEmpty: "No se detectaron patrones pasivos, condicionales o modales en este borrador.",
+        revealContext: "Mostrar contexto", hideContext: "Ocultar contexto", lastSent: "Última oración", noSent: "Aún no hay oración.",
+        thWord: "Palabra", thStatus: "Estado", thCloze: "Hueco", thDef: "Definición",
+        aiTitle: "Motor IA (opcional)", useAi: "Usar LLM API",
+        modeLocal: "Modo: local de respaldo (sin conexión)",
+        modeLocalNoKey: "Modo: local de respaldo (falta clave API)",
+        modeLive: "Modo: Live LLM",
+        emptyChips: "Aún no hay palabras. Escribe una y pulsa Enter o Probar ejemplo.",
+        emptyReader: "Añade palabras en Taller y pulsa Crear historia.",
+        emptyDeck: "Añade palabras primero para exportar el CSV.",
+        defaultDef: "Palabra objetivo en el contexto de tu historia.",
+        defaultSyn: "—",
+        sourceLocal: "Fuente: diccionario local",
+        sourceDefault: "Fuente: respaldo local",
+        sourceApi: "Fuente: dictionaryapi.dev",
+        generatingLocal: "Generando historia localmente...",
+        generatingAi: "Generando historia con LLM...",
+        aiFallbackToast: "Usando respaldo local",
+        maxWordsToast: "Límite de 15 palabras alcanzado.",
+        addOneToast: "Añade al menos 1 palabra.",
+        recommendedToast: "Consejo: 5–15 palabras funcionan mejor."
       },
       pl: {
-        workshopTitle: &quot;Warsztat&quot;, targetLang: &quot;Język docelowy&quot;, level: &quot;Poziom&quot;, formatTone: &quot;Format i ton&quot;,
-        topic: &quot;Temat lub własny wpis&quot;, wordsLabel: &quot;Słowa (5–15, Enter, przecinek, średnik lub wklejenie)&quot;,
-        storyCap: &quot;Limit historii: do 100 słów&quot;, clearWords: &quot;Wyczyść słowa&quot;,
-        workshop: &quot;Warsztat&quot;, reader: &quot;Czytnik&quot;, summary: &quot;Podsumowanie&quot;, generate: &quot;Utwórz historię&quot;, sample: &quot;Wypróbuj przykład&quot;,
-        tabCard: &quot;Fiszka&quot;, tabCloze: &quot;Luki&quot;, tabSentence: &quot;Moje zdanie&quot;,
-        summaryTitle: &quot;Podsumowanie&quot;, save: &quot;Zapisz postęp&quot;, csv: &quot;Pobierz mora-deck.csv&quot;, newStory: &quot;Nowa historia&quot;,
-        savedToast: &quot;Zapisano w localStorage.&quot;, synonymPrefix: &quot;Synonim&quot;, clozeStat: &quot;Luk zaliczonych&quot;,
-        sentStat: &quot;Ocena zdania&quot;, statusStat: &quot;Rozpoznaję / Mówię&quot;, radarTitle: &quot;Grammar Radar&quot;,
-        radarEmpty: &quot;W tym szkicu nie wykryto strony biernej, trybu warunkowego ani czasowników modalnych.&quot;,
-        revealContext: &quot;Pokaż kontekst&quot;, hideContext: &quot;Ukryj kontekst&quot;, lastSent: &quot;Ostatnie zdanie&quot;, noSent: &quot;Brak własnego zdania.&quot;,
-        thWord: &quot;Słowo&quot;, thStatus: &quot;Status&quot;, thCloze: &quot;Luka&quot;, thDef: &quot;Definicja&quot;,
-        aiTitle: &quot;Silnik AI (opcjonalnie)&quot;, useAi: &quot;Użyj LLM API&quot;,
-        modeLocal: &quot;Tryb: lokalny fallback (offline)&quot;,
-        modeLocalNoKey: &quot;Tryb: lokalny fallback (brak klucza API)&quot;,
-        modeLive: &quot;Tryb: Live LLM&quot;,
-        emptyChips: &quot;Brak słów. Wpisz słowo i naciśnij Enter lub Wypróbuj przykład.&quot;,
-        emptyReader: &quot;Dodaj słowa w Warsztacie i kliknij Utwórz historię.&quot;,
-        emptyDeck: &quot;Najpierw dodaj słowa, aby wyeksportować CSV.&quot;,
-        defaultDef: &quot;Słowo docelowe w kontekście Twojej historii.&quot;,
-        defaultSyn: &quot;—&quot;,
-        sourceLocal: &quot;Źródło: lokalny słownik&quot;,
-        sourceDefault: &quot;Źródło: lokalny fallback&quot;,
-        sourceApi: &quot;Źródło: dictionaryapi.dev&quot;,
-        generatingLocal: &quot;Generowanie historii lokalnie...&quot;,
-        generatingAi: &quot;Generowanie historii przez LLM...&quot;,
-        aiFallbackToast: &quot;Użyto lokalnego fallbacku&quot;,
-        maxWordsToast: &quot;Osiągnięto limit 15 słów.&quot;,
-        addOneToast: &quot;Dodaj co najmniej 1 słowo.&quot;,
-        recommendedToast: &quot;Wskazówka: 5–15 słów daje najlepszą historię.&quot;
+        workshopTitle: "Warsztat", targetLang: "Język docelowy", level: "Poziom", formatTone: "Format i ton",
+        topic: "Temat lub własny wpis", wordsLabel: "Słowa (5–15, Enter, przecinek, średnik lub wklejenie)",
+        storyCap: "Limit historii: do 100 słów", clearWords: "Wyczyść słowa",
+        workshop: "Warsztat", reader: "Czytnik", summary: "Podsumowanie", generate: "Utwórz historię", sample: "Wypróbuj przykład",
+        tabCard: "Fiszka", tabCloze: "Luki", tabSentence: "Moje zdanie",
+        summaryTitle: "Podsumowanie", save: "Zapisz postęp", csv: "Pobierz mora-deck.csv", newStory: "Nowa historia",
+        savedToast: "Zapisano w localStorage.", synonymPrefix: "Synonim", clozeStat: "Luk zaliczonych",
+        sentStat: "Ocena zdania", statusStat: "Rozpoznaję / Mówię", radarTitle: "Grammar Radar",
+        radarEmpty: "W tym szkicu nie wykryto strony biernej, trybu warunkowego ani czasowników modalnych.",
+        revealContext: "Pokaż kontekst", hideContext: "Ukryj kontekst", lastSent: "Ostatnie zdanie", noSent: "Brak własnego zdania.",
+        thWord: "Słowo", thStatus: "Status", thCloze: "Luka", thDef: "Definicja",
+        aiTitle: "Silnik AI (opcjonalnie)", useAi: "Użyj LLM API",
+        modeLocal: "Tryb: lokalny fallback (offline)",
+        modeLocalNoKey: "Tryb: lokalny fallback (brak klucza API)",
+        modeLive: "Tryb: Live LLM",
+        emptyChips: "Brak słów. Wpisz słowo i naciśnij Enter lub Wypróbuj przykład.",
+        emptyReader: "Dodaj słowa w Warsztacie i kliknij Utwórz historię.",
+        emptyDeck: "Najpierw dodaj słowa, aby wyeksportować CSV.",
+        defaultDef: "Słowo docelowe w kontekście Twojej historii.",
+        defaultSyn: "—",
+        sourceLocal: "Źródło: lokalny słownik",
+        sourceDefault: "Źródło: lokalny fallback",
+        sourceApi: "Źródło: dictionaryapi.dev",
+        generatingLocal: "Generowanie historii lokalnie...",
+        generatingAi: "Generowanie historii przez LLM...",
+        aiFallbackToast: "Użyto lokalnego fallbacku",
+        maxWordsToast: "Osiągnięto limit 15 słów.",
+        addOneToast: "Dodaj co najmniej 1 słowo.",
+        recommendedToast: "Wskazówka: 5–15 słów daje najlepszą historię."
       }
     };
 
     const SAMPLES = {
-      &quot;en-US&quot;: [&quot;sun&quot;, &quot;book&quot;, &quot;tree&quot;, &quot;cup&quot;, &quot;star&quot;, &quot;road&quot;, &quot;rain&quot;],
-      &quot;uk-UA&quot;: [&quot;сонце&quot;, &quot;книга&quot;, &quot;дерево&quot;, &quot;чашка&quot;, &quot;зірка&quot;, &quot;дорога&quot;, &quot;дощ&quot;],
-      &quot;es-ES&quot;: [&quot;sol&quot;, &quot;libro&quot;, &quot;árbol&quot;, &quot;taza&quot;, &quot;estrella&quot;, &quot;camino&quot;, &quot;lluvia&quot;],
-      &quot;pl-PL&quot;: [&quot;słońce&quot;, &quot;książka&quot;, &quot;drzewo&quot;, &quot;kubek&quot;, &quot;gwiazda&quot;, &quot;droga&quot;, &quot;deszcz&quot;],
-      &quot;it-IT&quot;: [&quot;sole&quot;, &quot;libro&quot;, &quot;albero&quot;, &quot;tazza&quot;, &quot;stella&quot;, &quot;strada&quot;, &quot;pioggia&quot;],
-      &quot;fr-FR&quot;: [&quot;soleil&quot;, &quot;livre&quot;, &quot;arbre&quot;, &quot;tasse&quot;, &quot;étoile&quot;, &quot;route&quot;, &quot;pluie&quot;],
-      &quot;de-DE&quot;: [&quot;sonne&quot;, &quot;buch&quot;, &quot;baum&quot;, &quot;tasse&quot;, &quot;stern&quot;, &quot;straße&quot;, &quot;regen&quot;]
+      "en-US": ["sun", "book", "tree", "cup", "star", "road", "rain"],
+      "uk-UA": ["сонце", "книга", "дерево", "чашка", "зірка", "дорога", "дощ"],
+      "es-ES": ["sol", "libro", "árbol", "taza", "estrella", "camino", "lluvia"],
+      "pl-PL": ["słońce", "książka", "drzewo", "kubek", "gwiazda", "droga", "deszcz"],
+      "it-IT": ["sole", "libro", "albero", "tazza", "stella", "strada", "pioggia"],
+      "fr-FR": ["soleil", "livre", "arbre", "tasse", "étoile", "route", "pluie"],
+      "de-DE": ["sonne", "buch", "baum", "tasse", "stern", "straße", "regen"]
     };
 
-    // Compact local dictionary for instant offline definitions &amp; synonyms
+    // Compact local dictionary for instant offline definitions & synonyms
     const LOCAL_DICT = {
-      sun: { def: &quot;The star around which the Earth orbits, providing light and warmth.&quot;, syn: &quot;daystar&quot; },
-      book: { def: &quot;A written or printed work consisting of pages bound together.&quot;, syn: &quot;volume&quot; },
-      tree: { def: &quot;A woody perennial plant with a trunk, branches, and leaves.&quot;, syn: &quot;timber&quot; },
-      cup: { def: &quot;A small bowl-shaped container used for drinking liquids.&quot;, syn: &quot;mug&quot; },
-      star: { def: &quot;A luminous celestial body visible in the night sky.&quot;, syn: &quot;beacon&quot; },
-      road: { def: &quot;A wide way leading from one place to another for travel.&quot;, syn: &quot;path&quot; },
-      rain: { def: &quot;Moisture condensed from the atmosphere that falls as drops.&quot;, syn: &quot;drizzle&quot; },
-      &quot;сонце&quot;: { def: &quot;Зірка Сонячної системи, джерело світла й тепла на Землі.&quot;, syn: &quot;світило&quot; },
-      &quot;книга&quot;: { def: &quot;Збірник аркушів із текстом, об&#39;єднаних під однією обкладинкою.&quot;, syn: &quot;том&quot; },
-      &quot;дерево&quot;: { def: &quot;Багаторічна рослина з твердим стовбуром і гілками.&quot;, syn: &quot;рослина&quot; },
-      &quot;чашка&quot;: { def: &quot;Невелика посудина з ручкою для напоїв.&quot;, syn: &quot;горнятко&quot; },
-      &quot;зірка&quot;: { def: &quot;Небесне тіло, що випромінює власне світло.&quot;, syn: &quot;світило&quot; },
-      &quot;дорога&quot;: { def: &quot;Смуга землі або маршрут для пересування між місцями.&quot;, syn: &quot;шлях&quot; },
-      &quot;дощ&quot;: { def: &quot;Атмосферні опади у вигляді крапель води.&quot;, syn: &quot;злива&quot; },
-      sol: { def: &quot;La estrella central del sistema solar que da luz y calor.&quot;, syn: &quot;astro&quot; },
-      libro: { def: &quot;Conjunto de hojas escritas o impresas unidas en un volumen.&quot;, syn: &quot;tomo&quot; },
-      &quot;árbol&quot;: { def: &quot;Planta leñosa de tronco alto y ramas.&quot;, syn: &quot;planta&quot; },
-      taza: { def: &quot;Recipiente pequeño con asa para beber líquidos.&quot;, syn: &quot;pocillo&quot; },
-      estrella: { def: &quot;Cuerpo celeste que brilla con luz propia.&quot;, syn: &quot;astro&quot; },
-      camino: { def: &quot;Vía que se usa para ir de un lugar a otro.&quot;, syn: &quot;ruta&quot; },
-      lluvia: { def: &quot;Agua que cae de las nubes en forma de gotas.&quot;, syn: &quot;chubasco&quot; },
-      &quot;słońce&quot;: { def: &quot;Gwiazda centralna Układu Słonecznego, źródło światła i ciepła.&quot;, syn: &quot;gwiazda&quot; },
-      &quot;książka&quot;: { def: &quot;Zbiór zapisanych lub drukowanych stron w oprawie.&quot;, syn: &quot;tom&quot; },
-      drzewo: { def: &quot;Wieloletnia roślina o zdrewniałym pniu i koronie.&quot;, syn: &quot;roślina&quot; },
-      kubek: { def: &quot;Niewielkie naczynie z uchem do picia napojów.&quot;, syn: &quot;filiżanka&quot; },
-      gwiazda: { def: &quot;Ciało niebieskie świecące własnym światłem.&quot;, syn: &quot;ciało niebieskie&quot; },
-      droga: { def: &quot;Trasa przeznaczona do przemieszczania się między miejscami.&quot;, syn: &quot;szlak&quot; },
-      deszcz: { def: &quot;Opad atmosferyczny w postaci kropel wody.&quot;, syn: &quot;opad&quot; }
+      sun: { def: "The star around which the Earth orbits, providing light and warmth.", syn: "daystar" },
+      book: { def: "A written or printed work consisting of pages bound together.", syn: "volume" },
+      tree: { def: "A woody perennial plant with a trunk, branches, and leaves.", syn: "timber" },
+      cup: { def: "A small bowl-shaped container used for drinking liquids.", syn: "mug" },
+      star: { def: "A luminous celestial body visible in the night sky.", syn: "beacon" },
+      road: { def: "A wide way leading from one place to another for travel.", syn: "path" },
+      rain: { def: "Moisture condensed from the atmosphere that falls as drops.", syn: "drizzle" },
+      "сонце": { def: "Зірка Сонячної системи, джерело світла й тепла на Землі.", syn: "світило" },
+      "книга": { def: "Збірник аркушів із текстом, об'єднаних під однією обкладинкою.", syn: "том" },
+      "дерево": { def: "Багаторічна рослина з твердим стовбуром і гілками.", syn: "рослина" },
+      "чашка": { def: "Невелика посудина з ручкою для напоїв.", syn: "горнятко" },
+      "зірка": { def: "Небесне тіло, що випромінює власне світло.", syn: "світило" },
+      "дорога": { def: "Смуга землі або маршрут для пересування між місцями.", syn: "шлях" },
+      "дощ": { def: "Атмосферні опади у вигляді крапель води.", syn: "злива" },
+      sol: { def: "La estrella central del sistema solar que da luz y calor.", syn: "astro" },
+      libro: { def: "Conjunto de hojas escritas o impresas unidas en un volumen.", syn: "tomo" },
+      "árbol": { def: "Planta leñosa de tronco alto y ramas.", syn: "planta" },
+      taza: { def: "Recipiente pequeño con asa para beber líquidos.", syn: "pocillo" },
+      estrella: { def: "Cuerpo celeste que brilla con luz propia.", syn: "astro" },
+      camino: { def: "Vía que se usa para ir de un lugar a otro.", syn: "ruta" },
+      lluvia: { def: "Agua que cae de las nubes en forma de gotas.", syn: "chubasco" },
+      "słońce": { def: "Gwiazda central Układu Słonecznego, źródło światła i ciepła.", syn: "gwiazda" },
+      "książka": { def: "Zbiór zapisanych lub drukowanych stron w oprawie.", syn: "tom" },
+      drzewo: { def: "Wieloletnia roślina o zdrewniałym pniu i koronie.", syn: "roślina" },
+      kubek: { def: "Niewielkie naczynie z uchem do picia napojów.", syn: "filiżanka" },
+      gwiazda: { def: "Ciało niebieskie świecące własnym światłem.", syn: "ciało niebieskie" },
+      droga: { def: "Trasa przeznaczona do przemieszczania się między miejscami.", syn: "szlak" },
+      deszcz: { def: "Opad atmosferyczny w postaci kropel wody.", syn: "opad" }
     };
 
     const AI_CFG = {
       enabled: false,
-      endpoint: &quot;https://api.openai.com/v1/chat/completions&quot;,
-      model: &quot;gpt-4o-mini&quot;,
-      apiKey: &quot;&quot; // Always kept in memory only (never written to localStorage)
+      endpoint: "https://api.openai.com/v1/chat/completions",
+      model: "gpt-4o-mini",
+      apiKey: "" // Always kept in memory only (never written to localStorage)
     };
 
     function getDict() {
@@ -628,29 +628,29 @@
     }
 
     function createWordId() {
-      if (typeof crypto !== &quot;undefined&quot; &amp;&amp; typeof crypto.randomUUID === &quot;function&quot;) {
+      if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
         return crypto.randomUUID();
       }
       return `w_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
     }
 
-    function normalizeWord(rawObj, uiLang = &quot;en&quot;) {
+    function normalizeWord(rawObj, uiLang = "en") {
       const dict = I18N[uiLang] || I18N.en;
-      const term = String(rawObj?.term || &quot;&quot;).trim().toLowerCase();
+      const term = String(rawObj?.term || "").trim().toLowerCase();
       if (!term) return null;
       const local = LOCAL_DICT[term];
-      const def = typeof rawObj?.definition === &quot;string&quot; &amp;&amp; rawObj.definition.trim()
+      const def = typeof rawObj?.definition === "string" && rawObj.definition.trim()
         ? rawObj.definition.trim()
         : (local?.def || dict.defaultDef);
-      const syn = typeof rawObj?.synonym === &quot;string&quot; &amp;&amp; rawObj.synonym.trim()
+      const syn = typeof rawObj?.synonym === "string" && rawObj.synonym.trim()
         ? rawObj.synonym.trim()
         : (local?.syn || dict.defaultSyn);
-      const source = typeof rawObj?.defSource === &quot;string&quot; &amp;&amp; rawObj.defSource
+      const source = typeof rawObj?.defSource === "string" && rawObj.defSource
         ? rawObj.defSource
-        : (local ? &quot;local&quot; : &quot;default&quot;);
-      const status = STATUSES.includes(rawObj?.status) ? rawObj.status : &quot;New&quot;;
+        : (local ? "local" : "default");
+      const status = STATUSES.includes(rawObj?.status) ? rawObj.status : "New";
       return {
-        id: typeof rawObj?.id === &quot;string&quot; &amp;&amp; rawObj.id ? rawObj.id : createWordId(),
+        id: typeof rawObj?.id === "string" && rawObj.id ? rawObj.id : createWordId(),
         term,
         definition: def,
         synonym: syn,
@@ -660,35 +660,35 @@
       };
     }
 
-    const defaultState = () =&gt; ({
+    const defaultState = () => ({
       version: 3,
-      uiLang: &quot;en&quot;,
-      screen: &quot;workshop&quot;,
-      activeTab: &quot;card&quot;,
+      uiLang: "en",
+      screen: "workshop",
+      activeTab: "card",
       blurInCloze: true,
-      targetLang: &quot;en-US&quot;,
-      level: &quot;B2&quot;,
-      format: &quot;story&quot;,
-      tone: &quot;realism&quot;,
-      topic: &quot;City commuting&quot;,
+      targetLang: "en-US",
+      level: "B2",
+      format: "story",
+      tone: "realism",
+      topic: "City commuting",
       words: [],
       story: null,
       selectedWordId: null,
       clozeIndex: 0,
       clozeAttempts: {},
-      userSentence: &quot;&quot;,
+      userSentence: "",
       sentenceReport: null,
       aiPrefs: {
         enabled: false,
-        endpoint: &quot;https://api.openai.com/v1/chat/completions&quot;,
-        model: &quot;gpt-4o-mini&quot;
+        endpoint: "https://api.openai.com/v1/chat/completions",
+        model: "gpt-4o-mini"
       }
     });
 
     let state = loadState();
 
     // Hydrate non-secret AI settings from saved state
-    if (state.aiPrefs &amp;&amp; typeof state.aiPrefs === &quot;object&quot;) {
+    if (state.aiPrefs && typeof state.aiPrefs === "object") {
       AI_CFG.enabled = Boolean(state.aiPrefs.enabled);
       AI_CFG.endpoint = String(state.aiPrefs.endpoint || AI_CFG.endpoint);
       AI_CFG.model = String(state.aiPrefs.model || AI_CFG.model);
@@ -698,10 +698,10 @@
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         const parsed = raw ? JSON.parse(raw) : null;
-        if (!parsed || typeof parsed !== &quot;object&quot;) return defaultState();
-        const uiLang = I18N[parsed.uiLang] ? parsed.uiLang : &quot;en&quot;;
+        if (!parsed || typeof parsed !== "object") return defaultState();
+        const uiLang = I18N[parsed.uiLang] ? parsed.uiLang : "en";
         const words = Array.isArray(parsed.words)
-          ? parsed.words.map(w =&gt; normalizeWord(w, uiLang)).filter(Boolean).slice(0, MAX_WORDS)
+          ? parsed.words.map(w => normalizeWord(w, uiLang)).filter(Boolean).slice(0, MAX_WORDS)
           : [];
         return {
           ...defaultState(),
@@ -709,13 +709,13 @@
           version: 3,
           uiLang,
           words,
-          clozeAttempts: parsed.clozeAttempts &amp;&amp; typeof parsed.clozeAttempts === &quot;object&quot; ? parsed.clozeAttempts : {},
+          clozeAttempts: parsed.clozeAttempts && typeof parsed.clozeAttempts === "object" ? parsed.clozeAttempts : {},
           revealedWordIds: undefined,
-          screen: &quot;workshop&quot;,
+          screen: "workshop",
           aiPrefs: {
             enabled: Boolean(parsed.aiPrefs?.enabled),
-            endpoint: typeof parsed.aiPrefs?.endpoint === &quot;string&quot; ? parsed.aiPrefs.endpoint : &quot;https://api.openai.com/v1/chat/completions&quot;,
-            model: typeof parsed.aiPrefs?.model === &quot;string&quot; ? parsed.aiPrefs.model : &quot;gpt-4o-mini&quot;
+            endpoint: typeof parsed.aiPrefs?.endpoint === "string" ? parsed.aiPrefs.endpoint : "https://api.openai.com/v1/chat/completions",
+            model: typeof parsed.aiPrefs?.model === "string" ? parsed.aiPrefs.model : "gpt-4o-mini"
           }
         };
       } catch {
@@ -732,67 +732,67 @@
         };
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch (err) {
-        console.warn(&quot;Could not save state:&quot;, err);
+        console.warn("Could not save state:", err);
       }
     }
 
     let revealedInCloze = new Set();
 
     function showToast(msg, isError = false) {
-      const el = document.getElementById(&quot;toast&quot;);
+      const el = document.getElementById("toast");
       if (!el) return;
-      el.textContent = String(msg || &quot;&quot;);
-      el.classList.toggle(&quot;error&quot;, Boolean(isError));
-      el.classList.add(&quot;show&quot;);
+      el.textContent = String(msg || "");
+      el.classList.toggle("error", Boolean(isError));
+      el.classList.add("show");
       clearTimeout(showToast._t);
-      showToast._t = setTimeout(() =&gt; el.classList.remove(&quot;show&quot;), isError ? 3200 : 2000);
+      showToast._t = setTimeout(() => el.classList.remove("show"), isError ? 3200 : 2000);
     }
 
     function countWords(text) {
-      return String(text || &quot;&quot;).trim().split(/\s+/).filter(Boolean).length;
+      return String(text || "").trim().split(/\s+/).filter(Boolean).length;
     }
 
     function escapeHtml(str) {
-      return String(str ?? &quot;&quot;).replace(/[&amp;&lt;&gt;&quot;&#39;]/g, c =&gt; ({
-        &quot;&amp;&quot;: &quot;&amp;amp;&quot;, &quot;&lt;&quot;: &quot;&amp;lt;&quot;, &quot;&gt;&quot;: &quot;&amp;gt;&quot;, &#39;&quot;&#39;: &quot;&amp;quot;&quot;, &quot;&#39;&quot;: &quot;&amp;#39;&quot;
+      return String(str ?? "").replace(/[&<>"']/g, c => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
       }[c]));
     }
 
     function escapeRegExp(str) {
-      return String(str ?? &quot;&quot;).replace(/[.*+?^${}()|[\]\\]/g, &quot;\\$&amp;&quot;);
+      return String(str ?? "").replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     }
 
-    function wordBoundaryRegex(terms, flags = &quot;giu&quot;) {
-      const cleaned = terms.map(t =&gt; String(t || &quot;&quot;).trim()).filter(Boolean).sort((a, b) =&gt; b.length - a.length);
+    function wordBoundaryRegex(terms, flags = "giu") {
+      const cleaned = terms.map(t => String(t || "").trim()).filter(Boolean).sort((a, b) => b.length - a.length);
       if (!cleaned.length) return null;
-      return new RegExp(`(?&lt;![\\p{L}\\p{N}])(${cleaned.map(escapeRegExp).join(&quot;|&quot;)})(?![\\p{L}\\p{N}])`, flags);
+      return new RegExp(`(?<![\\p{L}\\p{N}])(${cleaned.map(escapeRegExp).join("|")})(?![\\p{L}\\p{N}])`, flags);
     }
 
     function updateSentenceCounter() {
-      const ta = document.getElementById(&quot;userSentenceInput&quot;);
-      const counter = document.getElementById(&quot;sentenceWordCounter&quot;);
+      const ta = document.getElementById("userSentenceInput");
+      const counter = document.getElementById("sentenceWordCounter");
       if (!ta || !counter) return;
       const n = countWords(ta.value);
       counter.textContent = `${n} / ${MAX_SENTENCE_WORDS} words`;
-      counter.classList.toggle(&quot;word-counter-warn&quot;, n &gt; MAX_SENTENCE_WORDS);
+      counter.classList.toggle("word-counter-warn", n > MAX_SENTENCE_WORDS);
     }
 
     function syncWorkshopControlsFromState() {
-      const setVal = (id, val) =&gt; {
+      const setVal = (id, val) => {
         const el = document.getElementById(id);
-        if (el &amp;&amp; val != null) el.value = val;
+        if (el && val != null) el.value = val;
       };
-      setVal(&quot;targetLang&quot;, state.targetLang);
-      setVal(&quot;levelSelect&quot;, state.level);
-      setVal(&quot;formatSelect&quot;, state.format);
-      setVal(&quot;toneSelect&quot;, state.tone);
-      const preset = document.getElementById(&quot;topicPreset&quot;);
-      const custom = document.getElementById(&quot;topicCustom&quot;);
-      if (preset &amp;&amp; custom) {
-        const hasPreset = Array.from(preset.options).some(o =&gt; o.value === state.topic);
+      setVal("targetLang", state.targetLang);
+      setVal("levelSelect", state.level);
+      setVal("formatSelect", state.format);
+      setVal("toneSelect", state.tone);
+      const preset = document.getElementById("topicPreset");
+      const custom = document.getElementById("topicCustom");
+      if (preset && custom) {
+        const hasPreset = Array.from(preset.options).some(o => o.value === state.topic);
         if (hasPreset) {
           preset.value = state.topic;
-          custom.value = &quot;&quot;;
+          custom.value = "";
         } else if (state.topic) {
           custom.value = state.topic;
         }
@@ -801,43 +801,43 @@
 
     function applyI18n() {
       const d = getDict();
-      const set = (id, v) =&gt; { const el = document.getElementById(id); if (el) el.textContent = v; };
-      set(&quot;navWorkshop&quot;, d.workshop);
-      set(&quot;navReader&quot;, d.reader);
-      set(&quot;navSummary&quot;, d.summary);
-      set(&quot;tWorkshopTitle&quot;, d.workshopTitle);
-      set(&quot;tTargetLangLabel&quot;, d.targetLang);
-      set(&quot;tLevelLabel&quot;, d.level);
-      set(&quot;tFormatToneLabel&quot;, d.formatTone);
-      set(&quot;tTopicLabel&quot;, d.topic);
-      set(&quot;tWordsLabel&quot;, d.wordsLabel);
-      set(&quot;storyCapNote&quot;, d.storyCap);
-      set(&quot;clearWordsBtn&quot;, d.clearWords);
-      set(&quot;generateBtn&quot;, d.generate);
-      set(&quot;trySampleBtn&quot;, d.sample);
-      set(&quot;tabCard&quot;, d.tabCard);
-      set(&quot;tabCloze&quot;, d.tabCloze);
-      set(&quot;tabSentence&quot;, d.tabSentence);
-      set(&quot;summaryTitle&quot;, d.summaryTitle);
-      set(&quot;saveProgressBtn&quot;, d.save);
-      set(&quot;exportCsvBtn&quot;, d.csv);
-      set(&quot;backToWorkshopBtn&quot;, d.newStory);
-      set(&quot;thWord&quot;, d.thWord);
-      set(&quot;thStatus&quot;, d.thStatus);
-      set(&quot;thCloze&quot;, d.thCloze);
-      set(&quot;thDef&quot;, d.thDef);
-      set(&quot;tAiEngineTitle&quot;, d.aiTitle);
-      set(&quot;tUseAiLabel&quot;, d.useAi);
-      const uiSel = document.getElementById(&quot;uiLangSelect&quot;);
+      const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+      set("navWorkshop", d.workshop);
+      set("navReader", d.reader);
+      set("navSummary", d.summary);
+      set("tWorkshopTitle", d.workshopTitle);
+      set("tTargetLangLabel", d.targetLang);
+      set("tLevelLabel", d.level);
+      set("tFormatToneLabel", d.formatTone);
+      set("tTopicLabel", d.topic);
+      set("tWordsLabel", d.wordsLabel);
+      set("storyCapNote", d.storyCap);
+      set("clearWordsBtn", d.clearWords);
+      set("generateBtn", d.generate);
+      set("trySampleBtn", d.sample);
+      set("tabCard", d.tabCard);
+      set("tabCloze", d.tabCloze);
+      set("tabSentence", d.tabSentence);
+      set("summaryTitle", d.summaryTitle);
+      set("saveProgressBtn", d.save);
+      set("exportCsvBtn", d.csv);
+      set("backToWorkshopBtn", d.newStory);
+      set("thWord", d.thWord);
+      set("thStatus", d.thStatus);
+      set("thCloze", d.thCloze);
+      set("thDef", d.thDef);
+      set("tAiEngineTitle", d.aiTitle);
+      set("tUseAiLabel", d.useAi);
+      const uiSel = document.getElementById("uiLangSelect");
       if (uiSel) uiSel.value = state.uiLang;
       syncAiUi();
       renderChips();
-      if (state.screen === &quot;reader&quot;) renderReader();
-      if (state.screen === &quot;summary&quot;) renderSummary();
+      if (state.screen === "reader") renderReader();
+      if (state.screen === "summary") renderSummary();
     }
 
     function setScreen(name) {
-      if (name === &quot;reader&quot; &amp;&amp; !state.story &amp;&amp; state.words.length) {
+      if (name === "reader" && !state.story && state.words.length) {
         state.story = generateStoryLocal({
           words: state.words,
           topic: state.topic,
@@ -848,29 +848,29 @@
         });
       }
       state.screen = name;
-      document.querySelectorAll(&quot;.screen&quot;).forEach(s =&gt; s.classList.toggle(&quot;active&quot;, s.dataset.screen === name));
-      document.querySelectorAll(&quot;[data-nav]&quot;).forEach(b =&gt; b.classList.toggle(&quot;active&quot;, b.dataset.nav === name));
-      if (name === &quot;reader&quot;) renderReader();
-      if (name === &quot;summary&quot;) renderSummary();
+      document.querySelectorAll(".screen").forEach(s => s.classList.toggle("active", s.dataset.screen === name));
+      document.querySelectorAll("[data-nav]").forEach(b => b.classList.toggle("active", b.dataset.nav === name));
+      if (name === "reader") renderReader();
+      if (name === "summary") renderSummary();
       saveState();
     }
 
     function setTab(tab) {
       state.activeTab = tab;
-      document.querySelectorAll(&quot;[data-tab]&quot;).forEach(b =&gt; b.classList.toggle(&quot;active&quot;, b.dataset.tab === tab));
-      const panelCard = document.getElementById(&quot;panelCard&quot;);
-      const panelCloze = document.getElementById(&quot;panelCloze&quot;);
-      const panelSentence = document.getElementById(&quot;panelSentence&quot;);
-      if (panelCard) panelCard.style.display = tab === &quot;card&quot; ? &quot;block&quot; : &quot;none&quot;;
-      if (panelCloze) panelCloze.style.display = tab === &quot;cloze&quot; ? &quot;block&quot; : &quot;none&quot;;
-      if (panelSentence) panelSentence.style.display = tab === &quot;sentence&quot; ? &quot;block&quot; : &quot;none&quot;;
+      document.querySelectorAll("[data-tab]").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+      const panelCard = document.getElementById("panelCard");
+      const panelCloze = document.getElementById("panelCloze");
+      const panelSentence = document.getElementById("panelSentence");
+      if (panelCard) panelCard.style.display = tab === "card" ? "block" : "none";
+      if (panelCloze) panelCloze.style.display = tab === "cloze" ? "block" : "none";
+      if (panelSentence) panelSentence.style.display = tab === "sentence" ? "block" : "none";
 
-      const storyCard = document.getElementById(&quot;storyCard&quot;);
-      const toggleBtn = document.getElementById(&quot;toggleBlurBtn&quot;);
-      const isCloze = tab === &quot;cloze&quot;;
-      if (storyCard) storyCard.classList.toggle(&quot;cloze-mode&quot;, isCloze &amp;&amp; state.blurInCloze);
+      const storyCard = document.getElementById("storyCard");
+      const toggleBtn = document.getElementById("toggleBlurBtn");
+      const isCloze = tab === "cloze";
+      if (storyCard) storyCard.classList.toggle("cloze-mode", isCloze && state.blurInCloze);
       if (toggleBtn) {
-        toggleBtn.style.display = isCloze ? &quot;inline-block&quot; : &quot;none&quot;;
+        toggleBtn.style.display = isCloze ? "inline-block" : "none";
         const d = getDict();
         toggleBtn.textContent = state.blurInCloze ? d.revealContext : d.hideContext;
       }
@@ -878,17 +878,17 @@
     }
 
     function addWord(raw) {
-      const term = String(raw || &quot;&quot;)
+      const term = String(raw || "")
         .trim()
         .toLowerCase()
-        .replace(/^[^\p{L}\p{N}-]+|[^\p{L}\p{N}-]+$/gu, &quot;&quot;);
+        .replace(/^[^\p{L}\p{N}-]+|[^\p{L}\p{N}-]+$/gu, "");
       if (!term) return false;
-      if (state.words.length &gt;= MAX_WORDS) {
+      if (state.words.length >= MAX_WORDS) {
         showToast(getDict().maxWordsToast, true);
         return false;
       }
-      if (state.words.some(w =&gt; w.term.toLowerCase() === term)) return false;
-      const wordObj = normalizeWord({ term, status: &quot;New&quot;, clozePassed: false }, state.uiLang);
+      if (state.words.some(w => w.term.toLowerCase() === term)) return false;
+      const wordObj = normalizeWord({ term, status: "New", clozePassed: false }, state.uiLang);
       if (!wordObj) return false;
       state.words.push(wordObj);
       return true;
@@ -898,11 +898,11 @@
       if (!raw) return 0;
       const parts = String(raw)
         .split(/[\s,;\r\n]+/u)
-        .map(s =&gt; s.trim())
+        .map(s => s.trim())
         .filter(Boolean);
       let added = 0;
       for (const p of parts) {
-        if (state.words.length &gt;= MAX_WORDS) {
+        if (state.words.length >= MAX_WORDS) {
           showToast(getDict().maxWordsToast, true);
           break;
         }
@@ -914,27 +914,27 @@
     }
 
     function renderChips() {
-      const box = document.getElementById(&quot;chipsContainer&quot;);
+      const box = document.getElementById("chipsContainer");
       if (!box) return;
       const d = getDict();
-      box.innerHTML = &quot;&quot;;
+      box.innerHTML = "";
       if (!state.words.length) {
-        const empty = document.createElement(&quot;span&quot;);
-        empty.className = &quot;chip-empty&quot;;
+        const empty = document.createElement("span");
+        empty.className = "chip-empty";
         empty.textContent = d.emptyChips;
         box.appendChild(empty);
       } else {
-        state.words.forEach(w =&gt; {
-          const el = document.createElement(&quot;span&quot;);
-          el.className = &quot;chip&quot;;
-          const label = document.createTextNode(w.term + &quot; &quot;);
-          const rmBtn = document.createElement(&quot;button&quot;);
-          rmBtn.type = &quot;button&quot;;
-          rmBtn.title = &quot;Remove&quot;;
-          rmBtn.setAttribute(&quot;aria-label&quot;, `Remove ${w.term}`);
-          rmBtn.textContent = &quot;×&quot;;
-          rmBtn.onclick = () =&gt; {
-            state.words = state.words.filter(x =&gt; x.id !== w.id);
+        state.words.forEach(w => {
+          const el = document.createElement("span");
+          el.className = "chip";
+          const label = document.createTextNode(w.term + " ");
+          const rmBtn = document.createElement("button");
+          rmBtn.type = "button";
+          rmBtn.title = "Remove";
+          rmBtn.setAttribute("aria-label", `Remove ${w.term}`);
+          rmBtn.textContent = "×";
+          rmBtn.onclick = () => {
+            state.words = state.words.filter(x => x.id !== w.id);
             revealedInCloze.delete(w.id);
             if (state.selectedWordId === w.id) state.selectedWordId = state.words[0]?.id || null;
             renderChips();
@@ -946,22 +946,22 @@
         });
       }
 
-      const counter = document.getElementById(&quot;wordCounter&quot;);
+      const counter = document.getElementById("wordCounter");
       if (counter) {
         const n = state.words.length;
-        counter.textContent = `${n} / ${MAX_WORDS}` + (n &lt; MIN_RECOMMENDED_WORDS ? &quot; (5–15 recommended)&quot; : &quot;&quot;);
-        counter.classList.toggle(&quot;word-counter-warn&quot;, n &gt; 0 &amp;&amp; n &lt; MIN_RECOMMENDED_WORDS);
-        counter.classList.toggle(&quot;word-counter-ok&quot;, n &gt;= MIN_RECOMMENDED_WORDS &amp;&amp; n &lt;= MAX_WORDS);
+        counter.textContent = `${n} / ${MAX_WORDS}` + (n < MIN_RECOMMENDED_WORDS ? " (5–15 recommended)" : "");
+        counter.classList.toggle("word-counter-warn", n > 0 && n < MIN_RECOMMENDED_WORDS);
+        counter.classList.toggle("word-counter-ok", n >= MIN_RECOMMENDED_WORDS && n <= MAX_WORDS);
       }
     }
 
     function detectGrammarRadar(paragraphs) {
-      const full = (paragraphs || []).join(&quot; &quot;);
+      const full = (paragraphs || []).join(" ");
       const notes = [];
-      if (/\b(was|were|is|are|been)\s+\w+ed\b/i.test(full)) notes.push({ tag: &quot;Passive&quot;, label: &quot;Passive framing&quot; });
-      if (/\bif\b[^.?!]*\b(would|could|might|had)\b/i.test(full)) notes.push({ tag: &quot;Conditionals&quot;, label: &quot;Conditional check&quot; });
-      if (/\b(should|must|might|could)\s+have\b/i.test(full)) notes.push({ tag: &quot;Modals&quot;, label: &quot;Past/speculative modal&quot; });
-      if (/\b(asked|explained|warned|noted)\s+that\b/i.test(full)) notes.push({ tag: &quot;Reported&quot;, label: &quot;Reported speech&quot; });
+      if (/\b(was|were|is|are|been)\s+\w+ed\b/i.test(full)) notes.push({ tag: "Passive", label: "Passive framing" });
+      if (/\bif\b[^.?!]*\b(would|could|might|had)\b/i.test(full)) notes.push({ tag: "Conditionals", label: "Conditional check" });
+      if (/\b(should|must|might|could)\s+have\b/i.test(full)) notes.push({ tag: "Modals", label: "Past/speculative modal" });
+      if (/\b(asked|explained|warned|noted)\s+that\b/i.test(full)) notes.push({ tag: "Reported", label: "Reported speech" });
       return notes;
     }
 
@@ -969,14 +969,14 @@
       let remaining = maxWords;
       const out = [];
       for (const p of paragraphs || []) {
-        if (remaining &lt;= 0) break;
+        if (remaining <= 0) break;
         const parts = String(p).trim().split(/\s+/).filter(Boolean);
         if (!parts.length) continue;
-        if (parts.length &lt;= remaining) {
-          out.push(parts.join(&quot; &quot;));
+        if (parts.length <= remaining) {
+          out.push(parts.join(" "));
           remaining -= parts.length;
         } else {
-          out.push(parts.slice(0, remaining).join(&quot; &quot;) + &quot;…&quot;);
+          out.push(parts.slice(0, remaining).join(" ") + "…");
           remaining = 0;
         }
       }
@@ -984,51 +984,51 @@
     }
 
     function computeExtraWords(terms, paragraphs) {
-      const usedText = (paragraphs || []).join(&quot; &quot;).toLowerCase();
-      return terms.filter(t =&gt; {
-        const rx = wordBoundaryRegex([t], &quot;iu&quot;);
+      const usedText = (paragraphs || []).join(" ").toLowerCase();
+      return terms.filter(t => {
+        const rx = wordBoundaryRegex([t], "iu");
         return rx ? !rx.test(usedText) : true;
       });
     }
 
     function generateStoryLocal({ words, topic, level, format, tone, lang }) {
-      const safeTopic = topic || &quot;City commuting&quot;;
-      const terms = (words || []).map(w =&gt; w.term).filter(Boolean);
+      const safeTopic = topic || "City commuting";
+      const terms = (words || []).map(w => w.term).filter(Boolean);
       const paragraphs = [];
 
       const storyTemplates = {
         realism: [
-          (a, b) =&gt; `A route change around ${safeTopic} was introduced, and ${a} quickly became the main talking point${b ? ` once ${b} was factored into the schedule` : &quot;&quot;}.`,
-          (a, b) =&gt; `By noon, the notes on ${safeTopic} were reviewed again, showing how ${a} shaped the next move${b ? ` ahead of ${b}` : &quot;&quot;}.`,
-          (a, b) =&gt; `Later that afternoon, everyone agreed that ${a} belonged at the center of ${safeTopic}${b ? `, right next to ${b}` : &quot;&quot;}.`
+          (a, b) => `A route change around ${safeTopic} was introduced, and ${a} quickly became the main talking point${b ? ` once ${b} was factored into the schedule` : ""}.`,
+          (a, b) => `By noon, the notes on ${safeTopic} were reviewed again, showing how ${a} shaped the next move${b ? ` ahead of ${b}` : ""}.`,
+          (a, b) => `Later that afternoon, everyone agreed that ${a} belonged at the center of ${safeTopic}${b ? `, right next to ${b}` : ""}.`
         ],
         irony: [
-          (a, b) =&gt; `Naturally, the calmest plan for ${safeTopic} unraveled the moment ${a} entered the chat${b ? `, turning ${b} into an unplanned ornament` : &quot;&quot;}.`,
-          (a, b) =&gt; `Everyone promised ${safeTopic} would stay effortless, which is why ${a} arrived right on cue${b ? ` beside ${b}` : &quot;&quot;}.`
+          (a, b) => `Naturally, the calmest plan for ${safeTopic} unraveled the moment ${a} entered the chat${b ? `, turning ${b} into an unplanned ornament` : ""}.`,
+          (a, b) => `Everyone promised ${safeTopic} would stay effortless, which is why ${a} arrived right on cue${b ? ` beside ${b}` : ""}.`
         ],
         thriller: [
-          (a, b) =&gt; `At 23:10 near ${safeTopic}, a single clue pointed to ${a}—and if ${b || &quot;the backup&quot;} failed, the window would close.`,
-          (a, b) =&gt; `Nothing about ${safeTopic} felt accidental once ${a} surfaced${b ? `, leaving ${b} as the only exit` : &quot;&quot;}.`
+          (a, b) => `At 23:10 near ${safeTopic}, a single clue pointed to ${a}—and if ${b || "the backup"} failed, the window would close.`,
+          (a, b) => `Nothing about ${safeTopic} felt accidental once ${a} surfaced${b ? `, leaving ${b} as the only exit` : ""}.`
         ]
       };
 
       const dialogueTemplates = [
-        (a, b) =&gt; `&quot;If we skip ${a} on ${safeTopic}, would the timing hold?&quot; — &quot;Only if ${b || &quot;the plan&quot;} stays untouched.&quot;`,
-        (a, b) =&gt; `&quot;You still haven&#39;t explained ${a}.&quot; — &quot;Because ${b || &quot;the draft&quot;} was rewritten before anyone read it.&quot;`
+        (a, b) => `"If we skip ${a} on ${safeTopic}, would the timing hold?" — "Only if ${b || "the plan"} stays untouched."`,
+        (a, b) => `"You still haven't explained ${a}." — "Because ${b || "the draft"} was rewritten before anyone read it."`
       ];
 
       const blogTemplates = [
-        (a, b) =&gt; `Field note (${level}): why ${a} keeps showing up in ${safeTopic}${b ? `—and why ${b} rarely solves it alone` : &quot;&quot;}.`,
-        (a, b) =&gt; `What ${safeTopic} actually teaches is that ${a} should be tested early${b ? `, before ${b} locks you in` : &quot;&quot;}.`
+        (a, b) => `Field note (${level}): why ${a} keeps showing up in ${safeTopic}${b ? `—and why ${b} rarely solves it alone` : ""}.`,
+        (a, b) => `What ${safeTopic} actually teaches is that ${a} should be tested early${b ? `, before ${b} locks you in` : ""}.`
       ];
 
-      for (let i = 0; i &lt; terms.length; i += 2) {
+      for (let i = 0; i < terms.length; i += 2) {
         const a = terms[i];
         const b = terms[i + 1];
         const idx = Math.floor(i / 2);
-        if (format === &quot;dialogue&quot;) {
+        if (format === "dialogue") {
           paragraphs.push(dialogueTemplates[idx % dialogueTemplates.length](a, b));
-        } else if (format === &quot;blog&quot;) {
+        } else if (format === "blog") {
           paragraphs.push(blogTemplates[idx % blogTemplates.length](a, b));
         } else {
           const pool = storyTemplates[tone] || storyTemplates.realism;
@@ -1038,19 +1038,19 @@
 
       const cappedParagraphs = trimStoryToWords(paragraphs, MAX_STORY_WORDS);
       return {
-        title: `${safeTopic} (${level} · ${String(lang || &quot;en&quot;).slice(0, 2).toUpperCase()})`,
+        title: `${safeTopic} (${level} · ${String(lang || "en").slice(0, 2).toUpperCase()})`,
         paragraphs: cappedParagraphs,
         extraWords: computeExtraWords(terms, cappedParagraphs),
         grammarRadar: detectGrammarRadar(cappedParagraphs),
-        engine: &quot;local&quot;
+        engine: "local"
       };
     }
 
     async function fetchDefinition(wordObj, lang) {
-      if (!wordObj || !String(lang || &quot;&quot;).startsWith(&quot;en&quot;)) return;
-      if (wordObj.defSource === &quot;api&quot;) return;
+      if (!wordObj || !String(lang || "").startsWith("en")) return;
+      if (wordObj.defSource === "api") return;
       const controller = new AbortController();
-      const timer = setTimeout(() =&gt; controller.abort(), 3000);
+      const timer = setTimeout(() => controller.abort(), 3000);
       try {
         const res = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(wordObj.term)}`, {
           signal: controller.signal
@@ -1064,7 +1064,7 @@
         if (def) { wordObj.definition = String(def); changed = true; }
         if (syn) { wordObj.synonym = String(syn); changed = true; }
         if (changed) {
-          wordObj.defSource = &quot;api&quot;;
+          wordObj.defSource = "api";
           saveState();
         }
       } catch {
@@ -1074,19 +1074,19 @@
 
     function renderReader() {
       const d = getDict();
-      const body = document.getElementById(&quot;storyBody&quot;);
-      const meta = document.getElementById(&quot;readerMeta&quot;);
-      const title = document.getElementById(&quot;storyTitle&quot;);
-      const extraBox = document.getElementById(&quot;extraWordsBox&quot;);
-      const radar = document.getElementById(&quot;grammarRadarBox&quot;);
+      const body = document.getElementById("storyBody");
+      const meta = document.getElementById("readerMeta");
+      const title = document.getElementById("storyTitle");
+      const extraBox = document.getElementById("extraWordsBox");
+      const radar = document.getElementById("grammarRadarBox");
 
       if (!state.story || !Array.isArray(state.story.paragraphs) || !state.story.paragraphs.length) {
-        if (meta) meta.textContent = &quot;&quot;;
+        if (meta) meta.textContent = "";
         if (title) title.textContent = d.reader;
-        if (body) body.innerHTML = `&lt;div class=&quot;empty-state&quot;&gt;${escapeHtml(d.emptyReader)}&lt;/div&gt;`;
-        if (extraBox) extraBox.textContent = &quot;&quot;;
-        if (radar) radar.innerHTML = `&lt;strong&gt;${escapeHtml(d.radarTitle)}&lt;/strong&gt;&lt;div class=&quot;muted&quot;&gt;${escapeHtml(d.radarEmpty)}&lt;/div&gt;`;
-        setTab(state.activeTab || &quot;card&quot;);
+        if (body) body.innerHTML = `<div class="empty-state">${escapeHtml(d.emptyReader)}</div>`;
+        if (extraBox) extraBox.textContent = "";
+        if (radar) radar.innerHTML = `<strong>${escapeHtml(d.radarTitle)}</strong><div class="muted">${escapeHtml(d.radarEmpty)}</div>`;
+        setTab(state.activeTab || "card");
         renderCard();
         renderCloze();
         renderSentenceTab();
@@ -1094,32 +1094,32 @@
       }
 
       if (meta) {
-        const modeTag = state.story.engine === &quot;llm&quot; ? &quot;LLM&quot; : &quot;Local&quot;;
+        const modeTag = state.story.engine === "llm" ? "LLM" : "Local";
         meta.textContent = `${state.targetLang} · ${state.level} · ${state.format} · ${state.tone} · ${modeTag}`;
       }
       if (title) title.textContent = state.story.title;
 
-      const terms = state.words.map(w =&gt; w.term).filter(Boolean);
-      const regex = wordBoundaryRegex(terms, &quot;giu&quot;);
+      const terms = state.words.map(w => w.term).filter(Boolean);
+      const regex = wordBoundaryRegex(terms, "giu");
 
       if (body) {
-        body.innerHTML = state.story.paragraphs.map(p =&gt; {
+        body.innerHTML = state.story.paragraphs.map(p => {
           const safe = escapeHtml(p);
           const highlighted = regex
-            ? safe.replace(regex, m =&gt; `&lt;span class=&quot;word-hit&quot; data-term=&quot;${escapeHtml(m.toLowerCase())}&quot;&gt;${m}&lt;/span&gt;`)
+            ? safe.replace(regex, m => `<span class="word-hit" data-term="${escapeHtml(m.toLowerCase())}">${m}</span>`)
             : safe;
-          return `&lt;p&gt;${highlighted}&lt;/p&gt;`;
-        }).join(&quot;&quot;);
+          return `<p>${highlighted}</p>`;
+        }).join("");
 
-        body.querySelectorAll(&quot;.word-hit&quot;).forEach(span =&gt; {
-          const found = state.words.find(w =&gt; w.term.toLowerCase() === span.dataset.term);
+        body.querySelectorAll(".word-hit").forEach(span => {
+          const found = state.words.find(w => w.term.toLowerCase() === span.dataset.term);
           if (!found) return;
-          if (found.id === state.selectedWordId) span.classList.add(&quot;selected&quot;);
-          if (found.clozePassed || revealedInCloze.has(found.id)) span.classList.add(&quot;revealed&quot;);
-          span.onclick = () =&gt; {
-            if (state.activeTab === &quot;cloze&quot; &amp;&amp; state.blurInCloze &amp;&amp; !span.classList.contains(&quot;revealed&quot;)) {
+          if (found.id === state.selectedWordId) span.classList.add("selected");
+          if (found.clozePassed || revealedInCloze.has(found.id)) span.classList.add("revealed");
+          span.onclick = () => {
+            if (state.activeTab === "cloze" && state.blurInCloze && !span.classList.contains("revealed")) {
               revealedInCloze.add(found.id);
-              span.classList.add(&quot;revealed&quot;);
+              span.classList.add("revealed");
             }
             selectWord(found.id);
           };
@@ -1128,24 +1128,24 @@
 
       if (extraBox) {
         extraBox.textContent = state.story.extraWords?.length
-          ? `Extra words: ${state.story.extraWords.join(&quot;, &quot;)}`
-          : &quot;&quot;;
+          ? `Extra words: ${state.story.extraWords.join(", ")}`
+          : "";
       }
 
       if (radar) {
         if (state.story.grammarRadar?.length) {
-          radar.innerHTML = `&lt;strong&gt;${escapeHtml(d.radarTitle)}&lt;/strong&gt;&lt;br&gt;` + state.story.grammarRadar
-            .map(g =&gt; `&lt;span class=&quot;badge&quot; style=&quot;margin-right:6px; margin-top:6px; display:inline-block;&quot;&gt;${escapeHtml(g.tag)}&lt;/span&gt;&lt;span class=&quot;muted&quot;&gt;${escapeHtml(g.label)}&lt;/span&gt;`)
-            .join(&quot; · &quot;);
+          radar.innerHTML = `<strong>${escapeHtml(d.radarTitle)}</strong><br>` + state.story.grammarRadar
+            .map(g => `<span class="badge" style="margin-right:6px; margin-top:6px; display:inline-block;">${escapeHtml(g.tag)}</span><span class="muted">${escapeHtml(g.label)}</span>`)
+            .join(" · ");
         } else {
-          radar.innerHTML = `&lt;strong&gt;${escapeHtml(d.radarTitle)}&lt;/strong&gt;&lt;div class=&quot;muted&quot;&gt;${escapeHtml(d.radarEmpty)}&lt;/div&gt;`;
+          radar.innerHTML = `<strong>${escapeHtml(d.radarTitle)}</strong><div class="muted">${escapeHtml(d.radarEmpty)}</div>`;
         }
       }
 
-      if (!state.selectedWordId || !state.words.some(w =&gt; w.id === state.selectedWordId)) {
+      if (!state.selectedWordId || !state.words.some(w => w.id === state.selectedWordId)) {
         state.selectedWordId = state.words[0]?.id || null;
       }
-      setTab(state.activeTab || &quot;card&quot;);
+      setTab(state.activeTab || "card");
       renderCard();
       renderCloze();
       renderSentenceTab();
@@ -1154,14 +1154,14 @@
     async function selectWord(id) {
       if (!id) return;
       state.selectedWordId = id;
-      const w = state.words.find(x =&gt; x.id === id);
-      if (w &amp;&amp; w.status === &quot;New&quot;) {
-        w.status = &quot;Seen&quot;;
+      const w = state.words.find(x => x.id === id);
+      if (w && w.status === "New") {
+        w.status = "Seen";
       }
       renderCard();
       // Update highlight selection in story without losing scroll/focus
-      document.querySelectorAll(&quot;.word-hit&quot;).forEach(span =&gt; {
-        span.classList.toggle(&quot;selected&quot;, w &amp;&amp; span.dataset.term === w.term.toLowerCase());
+      document.querySelectorAll(".word-hit").forEach(span => {
+        span.classList.toggle("selected", w && span.dataset.term === w.term.toLowerCase());
       });
       saveState();
       if (w) {
@@ -1172,41 +1172,41 @@
 
     function renderCard() {
       const d = getDict();
-      const termEl = document.getElementById(&quot;cardTerm&quot;);
-      const srcEl = document.getElementById(&quot;cardSource&quot;);
-      const defEl = document.getElementById(&quot;cardDef&quot;);
-      const synEl = document.getElementById(&quot;cardSyn&quot;);
-      const row = document.getElementById(&quot;statusButtons&quot;);
-      const speakBtn = document.getElementById(&quot;speakBtn&quot;);
+      const termEl = document.getElementById("cardTerm");
+      const srcEl = document.getElementById("cardSource");
+      const defEl = document.getElementById("cardDef");
+      const synEl = document.getElementById("cardSyn");
+      const row = document.getElementById("statusButtons");
+      const speakBtn = document.getElementById("speakBtn");
 
-      const w = state.words.find(x =&gt; x.id === state.selectedWordId) || state.words[0];
+      const w = state.words.find(x => x.id === state.selectedWordId) || state.words[0];
       if (!w) {
-        if (termEl) termEl.textContent = &quot;—&quot;;
-        if (srcEl) srcEl.textContent = &quot;&quot;;
-        if (defEl) defEl.textContent = &quot;&quot;;
-        if (synEl) synEl.textContent = &quot;&quot;;
-        if (row) row.innerHTML = &quot;&quot;;
+        if (termEl) termEl.textContent = "—";
+        if (srcEl) srcEl.textContent = "";
+        if (defEl) defEl.textContent = "";
+        if (synEl) synEl.textContent = "";
+        if (row) row.innerHTML = "";
         if (speakBtn) speakBtn.disabled = true;
         return;
       }
       if (speakBtn) speakBtn.disabled = false;
       if (termEl) termEl.textContent = w.term;
       if (srcEl) {
-        srcEl.textContent = w.defSource === &quot;api&quot;
+        srcEl.textContent = w.defSource === "api"
           ? d.sourceApi
-          : (w.defSource === &quot;local&quot; ? d.sourceLocal : d.sourceDefault);
+          : (w.defSource === "local" ? d.sourceLocal : d.sourceDefault);
       }
       if (defEl) defEl.textContent = w.definition || d.defaultDef;
       if (synEl) synEl.textContent = `${d.synonymPrefix}: ${w.synonym || d.defaultSyn}`;
 
       if (row) {
-        row.innerHTML = &quot;&quot;;
-        STATUSES.forEach(st =&gt; {
-          const btn = document.createElement(&quot;button&quot;);
-          btn.type = &quot;button&quot;;
-          btn.className = &quot;status-btn&quot; + (w.status === st ? &quot; selected&quot; : &quot;&quot;);
+        row.innerHTML = "";
+        STATUSES.forEach(st => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "status-btn" + (w.status === st ? " selected" : "");
           btn.textContent = st;
-          btn.onclick = () =&gt; {
+          btn.onclick = () => {
             w.status = st;
             renderCard();
             saveState();
@@ -1217,190 +1217,190 @@
     }
 
     function speakCurrent() {
-      const w = state.words.find(x =&gt; x.id === state.selectedWordId) || state.words[0];
+      const w = state.words.find(x => x.id === state.selectedWordId) || state.words[0];
       if (!w) {
         showToast(getDict().addOneToast, true);
         return;
       }
-      if (!(&quot;speechSynthesis&quot; in window)) {
-        showToast(&quot;Speech synthesis is not supported in this browser.&quot;, true);
+      if (!("speechSynthesis" in window)) {
+        showToast("Speech synthesis is not supported in this browser.", true);
         return;
       }
       try {
         const utter = new SpeechSynthesisUtterance(w.term);
         utter.lang = state.targetLang;
         const voices = speechSynthesis.getVoices() || [];
-        const prefix = String(state.targetLang || &quot;en&quot;).slice(0, 2).toLowerCase();
-        const voice = voices.find(v =&gt; v.lang.toLowerCase() === state.targetLang.toLowerCase())
-          || voices.find(v =&gt; v.lang.toLowerCase().startsWith(prefix));
+        const prefix = String(state.targetLang || "en").slice(0, 2).toLowerCase();
+        const voice = voices.find(v => v.lang.toLowerCase() === state.targetLang.toLowerCase())
+          || voices.find(v => v.lang.toLowerCase().startsWith(prefix));
         if (voice) utter.voice = voice;
         speechSynthesis.cancel();
         speechSynthesis.speak(utter);
       } catch {
-        showToast(&quot;Could not play audio for this word.&quot;, true);
+        showToast("Could not play audio for this word.", true);
       }
     }
 
     function getWordSentence(term) {
-      const rx = wordBoundaryRegex([term], &quot;iu&quot;);
-      const found = state.story?.paragraphs?.find(p =&gt; rx ? rx.test(p) : false);
+      const rx = wordBoundaryRegex([term], "iu");
+      const found = state.story?.paragraphs?.find(p => rx ? rx.test(p) : false);
       return found || `They used ${term} carefully.`;
     }
 
     function renderCloze() {
-      const promptEl = document.getElementById(&quot;clozePrompt&quot;);
-      const sentEl = document.getElementById(&quot;clozeSentence&quot;);
-      const inputEl = document.getElementById(&quot;clozeInput&quot;);
-      const fbEl = document.getElementById(&quot;clozeFeedback&quot;);
+      const promptEl = document.getElementById("clozePrompt");
+      const sentEl = document.getElementById("clozeSentence");
+      const inputEl = document.getElementById("clozeInput");
+      const fbEl = document.getElementById("clozeFeedback");
 
       if (!state.words.length) {
-        if (promptEl) promptEl.textContent = &quot;&quot;;
+        if (promptEl) promptEl.textContent = "";
         if (sentEl) sentEl.textContent = getDict().emptyReader;
-        if (inputEl) inputEl.value = &quot;&quot;;
-        if (fbEl) fbEl.textContent = &quot;&quot;;
+        if (inputEl) inputEl.value = "";
+        if (fbEl) fbEl.textContent = "";
         return;
       }
       const idx = state.clozeIndex % state.words.length;
       const w = state.words[idx];
       const para = getWordSentence(w.term);
-      const rx = wordBoundaryRegex([w.term], &quot;giu&quot;);
-      const blanked = rx ? para.replace(rx, &quot;_____&quot;) : para;
-      if (promptEl) promptEl.textContent = `Target #${idx + 1} / ${state.words.length}` + (w.clozePassed ? &quot; · ✓&quot; : &quot;&quot;);
+      const rx = wordBoundaryRegex([w.term], "giu");
+      const blanked = rx ? para.replace(rx, "_____") : para;
+      if (promptEl) promptEl.textContent = `Target #${idx + 1} / ${state.words.length}` + (w.clozePassed ? " · ✓" : "");
       if (sentEl) sentEl.textContent = blanked;
-      if (inputEl) inputEl.value = &quot;&quot;;
-      if (fbEl) fbEl.textContent = &quot;&quot;;
+      if (inputEl) inputEl.value = "";
+      if (fbEl) fbEl.textContent = "";
     }
 
     function checkClozeAnswer() {
       if (!state.words.length) return;
       const w = state.words[state.clozeIndex % state.words.length];
-      const inputEl = document.getElementById(&quot;clozeInput&quot;);
-      const fb = document.getElementById(&quot;clozeFeedback&quot;);
+      const inputEl = document.getElementById("clozeInput");
+      const fb = document.getElementById("clozeFeedback");
       if (!inputEl || !fb) return;
 
-      const val = inputEl.value.trim().toLowerCase().replace(/[^\p{L}\p{N}-]+/gu, &quot;&quot;);
-      const target = w.term.toLowerCase().replace(/[^\p{L}\p{N}-]+/gu, &quot;&quot;);
+      const val = inputEl.value.trim().toLowerCase().replace(/[^\p{L}\p{N}-]+/gu, "");
+      const target = w.term.toLowerCase().replace(/[^\p{L}\p{N}-]+/gu, "");
       const attempts = (state.clozeAttempts[w.id] || 0) + 1;
       state.clozeAttempts[w.id] = attempts;
 
-      const isExactOrRoot = Boolean(val) &amp;&amp; (
+      const isExactOrRoot = Boolean(val) && (
         val === target ||
-        (target.length &gt;= 5 &amp;&amp; val.startsWith(target.slice(0, -1)) &amp;&amp; Math.abs(val.length - target.length) &lt;= 2)
+        (target.length >= 5 && val.startsWith(target.slice(0, -1)) && Math.abs(val.length - target.length) <= 2)
       );
 
       if (isExactOrRoot) {
         w.clozePassed = true;
         revealedInCloze.add(w.id);
-        if (w.status === &quot;New&quot; || w.status === &quot;Seen&quot;) w.status = &quot;Recognizing&quot;;
-        fb.innerHTML = `&lt;span class=&quot;ok-text&quot;&gt;Match!&lt;/span&gt; Status → ${escapeHtml(w.status)}`;
-        document.querySelectorAll(`.word-hit[data-term=&quot;${CSS.escape(w.term.toLowerCase())}&quot;]`).forEach(el =&gt; {
-          el.classList.add(&quot;revealed&quot;);
+        if (w.status === "New" || w.status === "Seen") w.status = "Recognizing";
+        fb.innerHTML = `<span class="ok-text">Match!</span> Status → ${escapeHtml(w.status)}`;
+        document.querySelectorAll(`.word-hit[data-term="${CSS.escape(w.term.toLowerCase())}"]`).forEach(el => {
+          el.classList.add("revealed");
         });
         renderCard();
         saveState();
-      } else if (attempts &gt;= 2) {
-        fb.innerHTML = `&lt;span class=&quot;warn-text&quot;&gt;Attempt ${attempts}:&lt;/span&gt; answer is &lt;strong&gt;${escapeHtml(w.term)}&lt;/strong&gt;.`;
+      } else if (attempts >= 2) {
+        fb.innerHTML = `<span class="warn-text">Attempt ${attempts}:</span> answer is <strong>${escapeHtml(w.term)}</strong>.`;
       } else {
-        fb.innerHTML = `&lt;span class=&quot;warn-text&quot;&gt;Not quite (attempt 1/2).&lt;/span&gt; Try again or click Hint.`;
+        fb.innerHTML = `<span class="warn-text">Not quite (attempt 1/2).</span> Try again or click Hint.`;
       }
     }
 
     function checkSentenceHeuristic(text) {
-      const trimmed = String(text || &quot;&quot;).trim();
+      const trimmed = String(text || "").trim();
       const tokens = trimmed.split(/\s+/).filter(Boolean);
       const lower = trimmed.toLowerCase();
-      const matched = state.words.filter(w =&gt; {
-        const stem = w.term.length &gt; 5 ? w.term.slice(0, -1) : w.term;
-        return new RegExp(`(?&lt;![\\p{L}\\p{N}])${escapeRegExp(stem)}`, &quot;iu&quot;).test(lower);
+      const matched = state.words.filter(w => {
+        const stem = w.term.length > 5 ? w.term.slice(0, -1) : w.term;
+        return new RegExp(`(?<![\\p{L}\\p{N}])${escapeRegExp(stem)}`, "iu").test(lower);
       });
       const tips = [];
       let score = 20;
 
-      if (matched.length &gt;= 2) score += 30;
-      else tips.push(&quot;Use at least 2 target words from your current deck.&quot;);
+      if (matched.length >= 2) score += 30;
+      else tips.push("Use at least 2 target words from your current deck.");
 
-      if (tokens.length &gt;= 6 &amp;&amp; tokens.length &lt;= 35) score += 20;
-      else tips.push(&quot;Keep length between 6 and 35 words.&quot;);
+      if (tokens.length >= 6 && tokens.length <= 35) score += 20;
+      else tips.push("Keep length between 6 and 35 words.");
 
-      if (/^[A-ZА-ЯІЇЄҐŁÁÉÍÓÚ]/.test(trimmed) &amp;&amp; /[.!?]$/.test(trimmed) &amp;&amp; !/\s{2,}/.test(trimmed)) {
+      if (/^[A-ZА-ЯІЇЄҐŁÁÉÍÓÚ]/.test(trimmed) && /[.!?]$/.test(trimmed) && !/\s{2,}/.test(trimmed)) {
         score += 15;
       } else {
-        tips.push(&quot;Start with a capital letter, end with . ! ?, and avoid double spaces.&quot;);
+        tips.push("Start with a capital letter, end with . ! ?, and avoid double spaces.");
       }
 
       if (/\bdid\s+\w+\s+(took|went|saw|came|did)\b/i.test(trimmed)) {
         score -= 20;
-        tips.push(&quot;Avoid double past marking like &#39;did ... took&#39; — use base verb after &#39;did&#39;.&quot;);
+        tips.push("Avoid double past marking like 'did ... took' — use base verb after 'did'.");
       }
 
       if (/\b(\p{L}+)\s+\1\b/iu.test(trimmed)) {
         score -= 10;
-        tips.push(&quot;Remove accidental repeated words.&quot;);
+        tips.push("Remove accidental repeated words.");
       }
 
       return { score: Math.max(0, Math.min(100, score)), matchedCount: matched.length, tips };
     }
 
     function renderSentenceTab() {
-      const targetsEl = document.getElementById(&quot;sentTargets&quot;);
-      const inputEl = document.getElementById(&quot;userSentenceInput&quot;);
-      const fbEl = document.getElementById(&quot;sentenceFeedback&quot;);
-      const targets = state.words.slice(0, 3).map(w =&gt; w.term).join(&quot;, &quot;);
-      if (targetsEl) targetsEl.textContent = `Aim for 2–3 target words (${targets || &quot;—&quot;})`;
-      if (inputEl) inputEl.value = state.userSentence || &quot;&quot;;
+      const targetsEl = document.getElementById("sentTargets");
+      const inputEl = document.getElementById("userSentenceInput");
+      const fbEl = document.getElementById("sentenceFeedback");
+      const targets = state.words.slice(0, 3).map(w => w.term).join(", ");
+      if (targetsEl) targetsEl.textContent = `Aim for 2–3 target words (${targets || "—"})`;
+      if (inputEl) inputEl.value = state.userSentence || "";
       updateSentenceCounter();
       if (!fbEl) return;
       if (state.sentenceReport) {
         fbEl.innerHTML =
-          `&lt;div&gt;Score: &lt;strong&gt;${state.sentenceReport.score}/100&lt;/strong&gt; (${state.sentenceReport.matchedCount} matched)&lt;/div&gt;` +
-          (state.sentenceReport.tips || []).map(t =&gt; `&lt;div class=&quot;muted&quot;&gt;• ${escapeHtml(t)}&lt;/div&gt;`).join(&quot;&quot;);
+          `<div>Score: <strong>${state.sentenceReport.score}/100</strong> (${state.sentenceReport.matchedCount} matched)</div>` +
+          (state.sentenceReport.tips || []).map(t => `<div class="muted">• ${escapeHtml(t)}</div>`).join("");
       } else {
-        fbEl.textContent = &quot;&quot;;
+        fbEl.textContent = "";
       }
     }
 
     function renderSummary() {
       const d = getDict();
-      const counts = Object.fromEntries(STATUSES.map(s =&gt; [s, 0]));
-      state.words.forEach(w =&gt; { counts[w.status] = (counts[w.status] || 0) + 1; });
-      const clozeDone = state.words.filter(w =&gt; w.clozePassed).length;
+      const counts = Object.fromEntries(STATUSES.map(s => [s, 0]));
+      state.words.forEach(w => { counts[w.status] = (counts[w.status] || 0) + 1; });
+      const clozeDone = state.words.filter(w => w.clozePassed).length;
 
-      const statsEl = document.getElementById(&quot;summaryStats&quot;);
+      const statsEl = document.getElementById("summaryStats");
       if (statsEl) {
         statsEl.innerHTML = `
-          &lt;div class=&quot;card&quot;&gt;&lt;strong&gt;${counts.Speaking + counts.Recognizing}&lt;/strong&gt;&lt;div class=&quot;muted&quot;&gt;${escapeHtml(d.statusStat)}&lt;/div&gt;&lt;/div&gt;
-          &lt;div class=&quot;card&quot;&gt;&lt;strong&gt;${clozeDone}/${state.words.length}&lt;/strong&gt;&lt;div class=&quot;muted&quot;&gt;${escapeHtml(d.clozeStat)}&lt;/div&gt;&lt;/div&gt;
-          &lt;div class=&quot;card&quot;&gt;&lt;strong&gt;${state.sentenceReport ? state.sentenceReport.score + &quot;/100&quot; : &quot;—&quot;}&lt;/strong&gt;&lt;div class=&quot;muted&quot;&gt;${escapeHtml(d.sentStat)}&lt;/div&gt;&lt;/div&gt;
+          <div class="card"><strong>${counts.Speaking + counts.Recognizing}</strong><div class="muted">${escapeHtml(d.statusStat)}</div></div>
+          <div class="card"><strong>${clozeDone}/${state.words.length}</strong><div class="muted">${escapeHtml(d.clozeStat)}</div></div>
+          <div class="card"><strong>${state.sentenceReport ? state.sentenceReport.score + "/100" : "—"}</strong><div class="muted">${escapeHtml(d.sentStat)}</div></div>
         `;
       }
 
-      const sentEl = document.getElementById(&quot;summarySentence&quot;);
+      const sentEl = document.getElementById("summarySentence");
       if (sentEl) {
         sentEl.textContent = state.userSentence
-          ? `${d.lastSent}: &quot;${state.userSentence}&quot;`
+          ? `${d.lastSent}: "${state.userSentence}"`
           : d.noSent;
       }
 
-      const tbody = document.getElementById(&quot;summaryTable&quot;);
+      const tbody = document.getElementById("summaryTable");
       if (tbody) {
         if (!state.words.length) {
-          tbody.innerHTML = `&lt;tr&gt;&lt;td colspan=&quot;4&quot; class=&quot;muted&quot;&gt;${escapeHtml(d.emptyChips)}&lt;/td&gt;&lt;/tr&gt;`;
+          tbody.innerHTML = `<tr><td colspan="4" class="muted">${escapeHtml(d.emptyChips)}</td></tr>`;
         } else {
-          tbody.innerHTML = state.words.map(w =&gt; `
-            &lt;tr&gt;
-              &lt;td&gt;&lt;strong&gt;${escapeHtml(w.term)}&lt;/strong&gt;&lt;/td&gt;
-              &lt;td&gt;${escapeHtml(w.status)}&lt;/td&gt;
-              &lt;td&gt;${w.clozePassed ? &quot;✓&quot; : &quot;—&quot;}&lt;/td&gt;
-              &lt;td&gt;${escapeHtml(w.definition || d.defaultDef)}&lt;/td&gt;
-            &lt;/tr&gt;
-          `).join(&quot;&quot;);
+          tbody.innerHTML = state.words.map(w => `
+            <tr>
+              <td><strong>${escapeHtml(w.term)}</strong></td>
+              <td>${escapeHtml(w.status)}</td>
+              <td>${w.clozePassed ? "✓" : "—"}</td>
+              <td>${escapeHtml(w.definition || d.defaultDef)}</td>
+            </tr>
+          `).join("");
         }
       }
     }
 
     function csvCell(value) {
-      const safe = String(value ?? &quot;&quot;).replace(/\r?\n/g, &quot; &quot;).replace(/&quot;/g, &#39;&quot;&quot;&#39;);
-      return `&quot;${safe}&quot;`;
+      const safe = String(value ?? "").replace(/\r?\n/g, " ").replace(/"/g, '""');
+      return `"${safe}"`;
     }
 
     function exportCsv() {
@@ -1409,54 +1409,54 @@
         showToast(d.emptyDeck, true);
         return;
       }
-      const lines = [&quot;word;sentence_with_blank;definition;status&quot;];
-      state.words.forEach(w =&gt; {
-        const rx = wordBoundaryRegex([w.term], &quot;giu&quot;);
-        const blank = getWordSentence(w.term).replace(rx || /(?!)/, &quot;_____&quot;);
-        const row = [w.term, blank, w.definition || d.defaultDef, w.status].map(csvCell).join(&quot;;&quot;);
+      const lines = ["word;sentence_with_blank;definition;status"];
+      state.words.forEach(w => {
+        const rx = wordBoundaryRegex([w.term], "giu");
+        const blank = getWordSentence(w.term).replace(rx || /(?!)/, "_____");
+        const row = [w.term, blank, w.definition || d.defaultDef, w.status].map(csvCell).join(";");
         lines.push(row);
       });
-      const blob = new Blob([&quot;\uFEFF&quot; + lines.join(&quot;\n&quot;)], { type: &quot;text/csv;charset=utf-8;&quot; });
+      const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
-      const a = document.createElement(&quot;a&quot;);
+      const a = document.createElement("a");
       a.href = url;
-      a.download = &quot;mora-deck.csv&quot;;
+      a.download = "mora-deck.csv";
       document.body.appendChild(a);
       a.click();
       a.remove();
       URL.revokeObjectURL(url);
-      showToast(&quot;Downloaded mora-deck.csv&quot;);
+      showToast("Downloaded mora-deck.csv");
     }
 
     function resetSessionProgress() {
       state.clozeIndex = 0;
       state.clozeAttempts = {};
-      state.userSentence = &quot;&quot;;
+      state.userSentence = "";
       state.sentenceReport = null;
-      state.activeTab = &quot;card&quot;;
+      state.activeTab = "card";
       revealedInCloze = new Set();
     }
 
     function syncAiUi() {
       const d = getDict();
-      const toggle = document.getElementById(&quot;useAiToggle&quot;);
-      const ep = document.getElementById(&quot;aiEndpointInput&quot;);
-      const mdl = document.getElementById(&quot;aiModelInput&quot;);
-      const key = document.getElementById(&quot;aiKeyInput&quot;);
-      const status = document.getElementById(&quot;aiStatusText&quot;);
+      const toggle = document.getElementById("useAiToggle");
+      const ep = document.getElementById("aiEndpointInput");
+      const mdl = document.getElementById("aiModelInput");
+      const key = document.getElementById("aiKeyInput");
+      const status = document.getElementById("aiStatusText");
 
       if (toggle) toggle.checked = Boolean(AI_CFG.enabled);
-      if (ep &amp;&amp; document.activeElement !== ep) ep.value = AI_CFG.endpoint;
-      if (mdl &amp;&amp; document.activeElement !== mdl) mdl.value = AI_CFG.model;
-      if (key &amp;&amp; document.activeElement !== key) key.value = AI_CFG.apiKey;
+      if (ep && document.activeElement !== ep) ep.value = AI_CFG.endpoint;
+      if (mdl && document.activeElement !== mdl) mdl.value = AI_CFG.model;
+      if (key && document.activeElement !== key) key.value = AI_CFG.apiKey;
 
       if (status) {
-        const hasKey = Boolean(AI_CFG.apiKey &amp;&amp; AI_CFG.apiKey.trim());
-        const isLive = Boolean(AI_CFG.enabled &amp;&amp; hasKey);
-        status.classList.toggle(&quot;live&quot;, isLive);
+        const hasKey = Boolean(AI_CFG.apiKey && AI_CFG.apiKey.trim());
+        const isLive = Boolean(AI_CFG.enabled && hasKey);
+        status.classList.toggle("live", isLive);
         if (isLive) {
-          status.textContent = `${d.modeLive} (${AI_CFG.model || &quot;gpt-4o-mini&quot;})`;
-        } else if (AI_CFG.enabled &amp;&amp; !hasKey) {
+          status.textContent = `${d.modeLive} (${AI_CFG.model || "gpt-4o-mini"})`;
+        } else if (AI_CFG.enabled && !hasKey) {
           status.textContent = d.modeLocalNoKey;
         } else {
           status.textContent = d.modeLocal;
@@ -1466,25 +1466,25 @@
 
     async function callAiJson(systemPrompt, userPrompt) {
       if (!AI_CFG.enabled || !AI_CFG.apiKey.trim() || !AI_CFG.endpoint.trim()) {
-        return { ok: false, reason: &quot;disabled&quot; };
+        return { ok: false, reason: "disabled" };
       }
       const ctrl = new AbortController();
-      const t = setTimeout(() =&gt; ctrl.abort(), 12000);
+      const t = setTimeout(() => ctrl.abort(), 12000);
       try {
         const res = await fetch(AI_CFG.endpoint.trim(), {
-          method: &quot;POST&quot;,
+          method: "POST",
           signal: ctrl.signal,
           headers: {
-            &quot;Content-Type&quot;: &quot;application/json&quot;,
-            &quot;Authorization&quot;: `Bearer ${AI_CFG.apiKey.trim()}`
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${AI_CFG.apiKey.trim()}`
           },
           body: JSON.stringify({
-            model: AI_CFG.model.trim() || &quot;gpt-4o-mini&quot;,
+            model: AI_CFG.model.trim() || "gpt-4o-mini",
             temperature: 0.5,
-            response_format: { type: &quot;json_object&quot; },
+            response_format: { type: "json_object" },
             messages: [
-              { role: &quot;system&quot;, content: systemPrompt },
-              { role: &quot;user&quot;, content: userPrompt }
+              { role: "system", content: systemPrompt },
+              { role: "user", content: userPrompt }
             ]
           })
         });
@@ -1495,39 +1495,39 @@
         const data = await res.json();
         const raw = data?.choices?.[0]?.message?.content;
         if (!raw) {
-          return { ok: false, reason: &quot;Empty LLM response&quot; };
+          return { ok: false, reason: "Empty LLM response" };
         }
         const parsed = JSON.parse(raw);
         return { ok: true, data: parsed };
       } catch (err) {
         clearTimeout(t);
-        const reason = err?.name === &quot;AbortError&quot;
-          ? &quot;Request timed out&quot;
-          : (err instanceof SyntaxError ? &quot;Invalid JSON from LLM&quot; : &quot;Network error&quot;);
+        const reason = err?.name === "AbortError"
+          ? "Request timed out"
+          : (err instanceof SyntaxError ? "Invalid JSON from LLM" : "Network error");
         return { ok: false, reason };
       }
     }
 
     async function generateStorySmart(params) {
       const result = await callAiJson(
-        &quot;You are a language tutor engine. Return strict JSON: {\&quot;title\&quot;: string, \&quot;paragraphs\&quot;: string[], \&quot;grammarRadar\&quot;: [{\&quot;tag\&quot;: string, \&quot;label\&quot;: string}]}&quot;,
-        `Target lang: ${params.lang}, CEFR: ${params.level}, format: ${params.format}, tone: ${params.tone}, topic: ${params.topic}, words: ${params.words.map(w =&gt; w.term).join(&quot;, &quot;)}. Keep total &lt;= 100 words and weave target words naturally.`
+        "You are a language tutor engine. Return strict JSON: {\"title\": string, \"paragraphs\": string[], \"grammarRadar\": [{\"tag\": string, \"label\": string}]}",
+        `Target lang: ${params.lang}, CEFR: ${params.level}, format: ${params.format}, tone: ${params.tone}, topic: ${params.topic}, words: ${params.words.map(w => w.term).join(", ")}. Keep total <= 100 words and weave target words naturally.`
       );
 
-      if (result.ok &amp;&amp; result.data &amp;&amp; Array.isArray(result.data.paragraphs) &amp;&amp; result.data.paragraphs.length) {
+      if (result.ok && result.data && Array.isArray(result.data.paragraphs) && result.data.paragraphs.length) {
         const capped = trimStoryToWords(result.data.paragraphs, MAX_STORY_WORDS);
         return {
           title: String(result.data.title || `${params.topic} (${params.level})`),
           paragraphs: capped,
-          extraWords: computeExtraWords(params.words.map(w =&gt; w.term), capped),
-          grammarRadar: Array.isArray(result.data.grammarRadar) &amp;&amp; result.data.grammarRadar.length
+          extraWords: computeExtraWords(params.words.map(w => w.term), capped),
+          grammarRadar: Array.isArray(result.data.grammarRadar) && result.data.grammarRadar.length
             ? result.data.grammarRadar
             : detectGrammarRadar(capped),
-          engine: &quot;llm&quot;
+          engine: "llm"
         };
       }
 
-      if (result.reason &amp;&amp; result.reason !== &quot;disabled&quot;) {
+      if (result.reason && result.reason !== "disabled") {
         showToast(`${getDict().aiFallbackToast}: ${result.reason}`, true);
       }
       return generateStoryLocal(params);
@@ -1536,160 +1536,160 @@
     async function evaluateSentenceSmart(text) {
       const local = checkSentenceHeuristic(text);
       const result = await callAiJson(
-        &quot;Evaluate a learner sentence. Return strict JSON: {\&quot;score\&quot;: number, \&quot;feedback\&quot;: string, \&quot;correction\&quot;: string}&quot;,
-        `Targets: ${state.words.map(w =&gt; w.term).join(&quot;, &quot;)}. Sentence: ${text}`
+        "Evaluate a learner sentence. Return strict JSON: {\"score\": number, \"feedback\": string, \"correction\": string}",
+        `Targets: ${state.words.map(w => w.term).join(", ")}. Sentence: ${text}`
       );
-      if (result.ok &amp;&amp; result.data &amp;&amp; typeof result.data.score === &quot;number&quot;) {
+      if (result.ok && result.data && typeof result.data.score === "number") {
         return {
           score: Math.max(0, Math.min(100, Math.round(result.data.score))),
           matchedCount: local.matchedCount,
           tips: [
             result.data.feedback,
-            result.data.correction ? `Fix: ${result.data.correction}` : &quot;&quot;,
+            result.data.correction ? `Fix: ${result.data.correction}` : "",
             ...local.tips
           ].filter(Boolean)
         };
       }
-      if (result.reason &amp;&amp; result.reason !== &quot;disabled&quot;) {
+      if (result.reason && result.reason !== "disabled") {
         showToast(`${getDict().aiFallbackToast}: ${result.reason}`, true);
       }
       return local;
     }
 
     // --- Event bindings ---
-    document.querySelectorAll(&quot;[data-nav]&quot;).forEach(b =&gt; {
-      b.onclick = () =&gt; setScreen(b.dataset.nav);
+    document.querySelectorAll("[data-nav]").forEach(b => {
+      b.onclick = () => setScreen(b.dataset.nav);
     });
 
-    document.getElementById(&quot;uiLangSelect&quot;)?.addEventListener(&quot;change&quot;, e =&gt; {
-      state.uiLang = I18N[e.target.value] ? e.target.value : &quot;en&quot;;
+    document.getElementById("uiLangSelect")?.addEventListener("change", e => {
+      state.uiLang = I18N[e.target.value] ? e.target.value : "en";
       applyI18n();
       saveState();
     });
 
-    const wordInput = document.getElementById(&quot;wordInput&quot;);
+    const wordInput = document.getElementById("wordInput");
     if (wordInput) {
-      wordInput.addEventListener(&quot;keydown&quot;, e =&gt; {
+      wordInput.addEventListener("keydown", e => {
         if (e.isComposing) return;
-        if (e.key === &quot;Enter&quot; || e.key === &quot;,&quot; || e.key === &quot;;&quot;) {
+        if (e.key === "Enter" || e.key === "," || e.key === ";") {
           e.preventDefault();
           ingestWords(wordInput.value);
-          wordInput.value = &quot;&quot;;
+          wordInput.value = "";
         }
       });
 
-      wordInput.addEventListener(&quot;input&quot;, e =&gt; {
+      wordInput.addEventListener("input", e => {
         if (e.isComposing) return;
         if (/[,;\n]/.test(wordInput.value)) {
           ingestWords(wordInput.value);
-          wordInput.value = &quot;&quot;;
+          wordInput.value = "";
         }
       });
 
-      wordInput.addEventListener(&quot;paste&quot;, e =&gt; {
-        const text = e.clipboardData?.getData(&quot;text&quot;);
+      wordInput.addEventListener("paste", e => {
+        const text = e.clipboardData?.getData("text");
         if (!text) return;
         e.preventDefault();
         ingestWords(text);
-        wordInput.value = &quot;&quot;;
+        wordInput.value = "";
       });
     }
 
-    document.getElementById(&quot;clearWordsBtn&quot;)?.addEventListener(&quot;click&quot;, () =&gt; {
+    document.getElementById("clearWordsBtn")?.addEventListener("click", () => {
       state.words = [];
       state.story = null;
       state.selectedWordId = null;
       resetSessionProgress();
       renderChips();
       saveState();
-      showToast(&quot;Words cleared.&quot;);
+      showToast("Words cleared.");
     });
 
-    document.getElementById(&quot;trySampleBtn&quot;)?.addEventListener(&quot;click&quot;, () =&gt; {
-      const lang = document.getElementById(&quot;targetLang&quot;)?.value || &quot;en-US&quot;;
-      const sample = SAMPLES[lang] || SAMPLES[&quot;en-US&quot;];
+    document.getElementById("trySampleBtn")?.addEventListener("click", () => {
+      const lang = document.getElementById("targetLang")?.value || "en-US";
+      const sample = SAMPLES[lang] || SAMPLES["en-US"];
       state.words = [];
       resetSessionProgress();
       sample.forEach(addWord);
       renderChips();
       saveState();
-      document.getElementById(&quot;generateBtn&quot;)?.click();
+      document.getElementById("generateBtn")?.click();
     });
 
-    document.querySelectorAll(&quot;[data-tab]&quot;).forEach(btn =&gt; {
-      btn.onclick = () =&gt; setTab(btn.dataset.tab);
+    document.querySelectorAll("[data-tab]").forEach(btn => {
+      btn.onclick = () => setTab(btn.dataset.tab);
     });
 
-    document.getElementById(&quot;toggleBlurBtn&quot;)?.addEventListener(&quot;click&quot;, () =&gt; {
+    document.getElementById("toggleBlurBtn")?.addEventListener("click", () => {
       state.blurInCloze = !state.blurInCloze;
-      setTab(&quot;cloze&quot;);
+      setTab("cloze");
     });
 
-    document.getElementById(&quot;speakBtn&quot;)?.addEventListener(&quot;click&quot;, speakCurrent);
+    document.getElementById("speakBtn")?.addEventListener("click", speakCurrent);
 
-    document.getElementById(&quot;clozeCheckBtn&quot;)?.addEventListener(&quot;click&quot;, checkClozeAnswer);
-    document.getElementById(&quot;clozeInput&quot;)?.addEventListener(&quot;keydown&quot;, e =&gt; {
-      if (e.key === &quot;Enter&quot;) {
+    document.getElementById("clozeCheckBtn")?.addEventListener("click", checkClozeAnswer);
+    document.getElementById("clozeInput")?.addEventListener("keydown", e => {
+      if (e.key === "Enter") {
         e.preventDefault();
         checkClozeAnswer();
       }
     });
 
-    document.getElementById(&quot;clozeHintBtn&quot;)?.addEventListener(&quot;click&quot;, () =&gt; {
+    document.getElementById("clozeHintBtn")?.addEventListener("click", () => {
       if (!state.words.length) return;
       const w = state.words[state.clozeIndex % state.words.length];
-      const fb = document.getElementById(&quot;clozeFeedback&quot;);
+      const fb = document.getElementById("clozeFeedback");
       if (fb) {
-        fb.textContent = `Hint: ${w.term.length} letters, starts with &quot;${w.term.slice(0, 2)}...&quot; — ${w.definition || getDict().defaultDef}`;
+        fb.textContent = `Hint: ${w.term.length} letters, starts with "${w.term.slice(0, 2)}..." — ${w.definition || getDict().defaultDef}`;
       }
     });
 
-    document.getElementById(&quot;clozeNextBtn&quot;)?.addEventListener(&quot;click&quot;, () =&gt; {
+    document.getElementById("clozeNextBtn")?.addEventListener("click", () => {
       state.clozeIndex += 1;
       renderCloze();
     });
 
-    document.getElementById(&quot;userSentenceInput&quot;)?.addEventListener(&quot;input&quot;, updateSentenceCounter);
+    document.getElementById("userSentenceInput")?.addEventListener("input", updateSentenceCounter);
 
-    document.getElementById(&quot;saveProgressBtn&quot;)?.addEventListener(&quot;click&quot;, () =&gt; {
+    document.getElementById("saveProgressBtn")?.addEventListener("click", () => {
       saveState();
       showToast(getDict().savedToast);
     });
-    document.getElementById(&quot;exportCsvBtn&quot;)?.addEventListener(&quot;click&quot;, exportCsv);
-    document.getElementById(&quot;backToWorkshopBtn&quot;)?.addEventListener(&quot;click&quot;, () =&gt; setScreen(&quot;workshop&quot;));
+    document.getElementById("exportCsvBtn")?.addEventListener("click", exportCsv);
+    document.getElementById("backToWorkshopBtn")?.addEventListener("click", () => setScreen("workshop"));
 
-    document.getElementById(&quot;useAiToggle&quot;)?.addEventListener(&quot;change&quot;, e =&gt; {
+    document.getElementById("useAiToggle")?.addEventListener("change", e => {
       AI_CFG.enabled = e.target.checked;
       syncAiUi();
       saveState();
     });
-    document.getElementById(&quot;aiEndpointInput&quot;)?.addEventListener(&quot;input&quot;, e =&gt; {
+    document.getElementById("aiEndpointInput")?.addEventListener("input", e => {
       AI_CFG.endpoint = e.target.value;
       saveState();
     });
-    document.getElementById(&quot;aiModelInput&quot;)?.addEventListener(&quot;input&quot;, e =&gt; {
+    document.getElementById("aiModelInput")?.addEventListener("input", e => {
       AI_CFG.model = e.target.value;
       syncAiUi();
       saveState();
     });
-    document.getElementById(&quot;aiKeyInput&quot;)?.addEventListener(&quot;input&quot;, e =&gt; {
+    document.getElementById("aiKeyInput")?.addEventListener("input", e => {
       AI_CFG.apiKey = e.target.value;
       syncAiUi();
     });
 
-    document.getElementById(&quot;generateBtn&quot;)?.addEventListener(&quot;click&quot;, async () =&gt; {
-      const btn = document.getElementById(&quot;generateBtn&quot;);
-      if (wordInput &amp;&amp; wordInput.value.trim()) {
+    document.getElementById("generateBtn")?.addEventListener("click", async () => {
+      const btn = document.getElementById("generateBtn");
+      if (wordInput && wordInput.value.trim()) {
         ingestWords(wordInput.value);
-        wordInput.value = &quot;&quot;;
+        wordInput.value = "";
       }
-      state.targetLang = document.getElementById(&quot;targetLang&quot;)?.value || &quot;en-US&quot;;
-      state.level = document.getElementById(&quot;levelSelect&quot;)?.value || &quot;B2&quot;;
-      state.format = document.getElementById(&quot;formatSelect&quot;)?.value || &quot;story&quot;;
-      state.tone = document.getElementById(&quot;toneSelect&quot;)?.value || &quot;realism&quot;;
-      const customTopic = document.getElementById(&quot;topicCustom&quot;)?.value.trim();
-      const presetTopic = document.getElementById(&quot;topicPreset&quot;)?.value;
-      state.topic = customTopic || presetTopic || &quot;City commuting&quot;;
+      state.targetLang = document.getElementById("targetLang")?.value || "en-US";
+      state.level = document.getElementById("levelSelect")?.value || "B2";
+      state.format = document.getElementById("formatSelect")?.value || "story";
+      state.tone = document.getElementById("toneSelect")?.value || "realism";
+      const customTopic = document.getElementById("topicCustom")?.value.trim();
+      const presetTopic = document.getElementById("topicPreset")?.value;
+      state.topic = customTopic || presetTopic || "City commuting";
 
       if (!state.words.length) {
         showToast(getDict().addOneToast, true);
@@ -1697,13 +1697,13 @@
         return;
       }
 
-      if (state.words.length &lt; MIN_RECOMMENDED_WORDS) {
+      if (state.words.length < MIN_RECOMMENDED_WORDS) {
         showToast(getDict().recommendedToast);
       }
 
       resetSessionProgress();
       const d = getDict();
-      const useLive = AI_CFG.enabled &amp;&amp; AI_CFG.apiKey.trim();
+      const useLive = AI_CFG.enabled && AI_CFG.apiKey.trim();
       showToast(useLive ? d.generatingAi : d.generatingLocal);
 
       if (btn) btn.disabled = true;
@@ -1732,18 +1732,18 @@
 
       state.selectedWordId = state.words[0]?.id || null;
       saveState();
-      setScreen(&quot;reader&quot;);
+      setScreen("reader");
     });
 
-    document.getElementById(&quot;checkSentenceBtn&quot;)?.addEventListener(&quot;click&quot;, async () =&gt; {
-      const ta = document.getElementById(&quot;userSentenceInput&quot;);
-      const raw = ta ? ta.value : &quot;&quot;;
-      if (countWords(raw) &gt; MAX_SENTENCE_WORDS) {
+    document.getElementById("checkSentenceBtn")?.addEventListener("click", async () => {
+      const ta = document.getElementById("userSentenceInput");
+      const raw = ta ? ta.value : "";
+      if (countWords(raw) > MAX_SENTENCE_WORDS) {
         state.userSentence = raw;
         state.sentenceReport = null;
-        const fb = document.getElementById(&quot;sentenceFeedback&quot;);
+        const fb = document.getElementById("sentenceFeedback");
         if (fb) {
-          fb.innerHTML = `&lt;span class=&quot;warn-text&quot;&gt;Limit exceeded: max ${MAX_SENTENCE_WORDS} words (${countWords(raw)} entered).&lt;/span&gt;`;
+          fb.innerHTML = `<span class="warn-text">Limit exceeded: max ${MAX_SENTENCE_WORDS} words (${countWords(raw)} entered).</span>`;
         }
         updateSentenceCounter();
         return;
@@ -1754,12 +1754,12 @@
       saveState();
     });
 
-    const syncOnline = () =&gt; {
-      const badge = document.getElementById(&quot;offlineBadge&quot;);
-      if (badge) badge.style.display = navigator.onLine ? &quot;none&quot; : &quot;inline-block&quot;;
+    const syncOnline = () => {
+      const badge = document.getElementById("offlineBadge");
+      if (badge) badge.style.display = navigator.onLine ? "none" : "inline-block";
     };
-    window.addEventListener(&quot;online&quot;, syncOnline);
-    window.addEventListener(&quot;offline&quot;, syncOnline);
+    window.addEventListener("online", syncOnline);
+    window.addEventListener("offline", syncOnline);
     syncOnline();
 
     // Initial boot
@@ -1767,6 +1767,6 @@
     syncAiUi();
     applyI18n();
     renderChips();
-  &lt;/script&gt;
-&lt;/body&gt;
-&lt;/html&gt;
+  </script>
+</body>
+</html>
