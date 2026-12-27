@@ -265,6 +265,7 @@
           <div class="muted" id="wordCounter">0 / 15 words</div>
           <div class="muted" id="storyCapNote">Story limit: up to 100 words</div>
           <div style="display:flex; gap:8px;">
+            <button id="clearWordsBtn" type="button">Clear words</button>
             <button id="trySampleBtn" type="button">Try sample</button>
             <button id="generateBtn" class="primary" type="button">Create story</button>
           </div>
@@ -367,7 +368,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
-    const STORAGE_KEY = "mora_state_v2";
+    const STORAGE_KEY = "mora_state_v3";
     const STATUSES = ["New", "Seen", "Recognizing", "Speaking"];
     const MAX_STORY_WORDS = 100;
     const MAX_SENTENCE_WORDS = 100;
@@ -375,7 +376,7 @@
     const I18N = {
       en: {
         workshopTitle: "Workshop", targetLang: "Target language", level: "Level", formatTone: "Format & Tone",
-        topic: "Topic preset or custom", wordsLabel: "Words (5–15, Enter or comma)",
+        topic: "Topic preset or custom", wordsLabel: "Words (5–15, Enter, comma, or space)",
         workshop: "Workshop", reader: "Reader", summary: "Summary", generate: "Create story", sample: "Try sample",
         tabCard: "Word card", tabCloze: "Cloze Test", tabSentence: "My sentence",
         summaryTitle: "Summary", save: "Save progress", csv: "Download mora-deck.csv", newStory: "New story",
@@ -387,7 +388,7 @@
       },
       uk: {
         workshopTitle: "Майстерня", targetLang: "Мова вивчення", level: "Рівень", formatTone: "Формат і тон",
-        topic: "Тема або свій варіант", wordsLabel: "Слова (5–15, Enter або кома)",
+        topic: "Тема або свій варіант", wordsLabel: "Слова (5–15, Enter, кома або пробіл)",
         workshop: "Майстерня", reader: "Читалка", summary: "Зведення", generate: "Створити історію", sample: "Спробувати приклад",
         tabCard: "Картка слова", tabCloze: "Пропуски", tabSentence: "Моє речення",
         summaryTitle: "Зведення", save: "Зберегти прогрес", csv: "Завантажити mora-deck.csv", newStory: "Нова історія",
@@ -423,8 +424,23 @@
       }
     };
 
-    const LOCAL_DICT = {};
-    const SAMPLES = {};
+    const LOCAL_DICT = {
+      sun: { def: "The star around which the Earth orbits.", syn: "starlight" },
+      book: { def: "A written or printed work consisting of pages.", syn: "volume" },
+      tree: { def: "A woody perennial plant with a trunk and branches.", syn: "timber" },
+      cup: { def: "A small bowl-shaped container for drinking.", syn: "mug" },
+      star: { def: "A luminous ball of gas in space.", syn: "body" },
+      road: { def: "A prepared surface for vehicles to travel on.", syn: "route" },
+      rain: { def: "Water falling from clouds in drops.", syn: "shower" },
+      spooky: { def: "Eerie, strange, or frightening.", syn: "creepy" }
+    };
+
+    const SAMPLES = {
+      "en-US": ["sun", "book", "tree", "cup", "star", "road", "rain"],
+      "uk-UA": ["сонце", "книга", "дерево", "чашка", "зірка", "дорога", "дощ"],
+      "es-ES": ["sol", "libro", "árbol", "taza", "estrella", "camino", "lluvia"],
+      "pl-PL": ["słońce", "książka", "drzewo", "kubek", "gwiazda", "droga", "deszcz"]
+    };
 
     const defaultState = () => ({
       uiLang: "en",
@@ -450,7 +466,14 @@
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        return raw ? { ...defaultState(), ...JSON.parse(raw) } : defaultState();
+        const parsed = raw ? JSON.parse(raw) : null;
+        if (!parsed || typeof parsed !== "object") return defaultState();
+        return {
+          ...defaultState(),
+          ...parsed,
+          words: Array.isArray(parsed.words) ? parsed.words : [],
+          screen: "workshop"
+        };
       } catch {
         return defaultState();
       }
@@ -513,6 +536,16 @@
     }
 
     function setScreen(name) {
+      if (name === "reader" && !state.story && state.words.length) {
+        state.story = generateStoryLocal({
+          words: state.words,
+          topic: state.topic,
+          level: state.level,
+          format: state.format,
+          tone: state.tone,
+          lang: state.targetLang
+        });
+      }
       state.screen = name;
       document.querySelectorAll(".screen").forEach(s => s.classList.toggle("active", s.dataset.screen === name));
       document.querySelectorAll("[data-nav]").forEach(b => b.classList.toggle("active", b.dataset.nav === name));
@@ -538,7 +571,7 @@
     }
 
     function addWord(raw) {
-      const term = raw.trim().toLowerCase();
+      const term = String(raw || "").trim().toLowerCase().replace(/^[^\p{L}\p{N}-]+|[^\p{L}\p{N}-]+$/gu, "");
       if (!term || state.words.length >= 15) return;
       if (state.words.some(w => w.term.toLowerCase() === term)) return;
       state.words.push({
@@ -553,15 +586,26 @@
       saveState();
     }
 
+    function ingestWords(raw) {
+      if (!raw) return;
+      raw
+        .split(/[\s,;]+/u)
+        .map(s => s.trim())
+        .filter(Boolean)
+        .forEach(addWord);
+      renderChips();
+    }
+
     function renderChips() {
       const box = document.getElementById("chipsContainer");
       box.innerHTML = "";
       state.words.forEach(w => {
         const el = document.createElement("span");
         el.className = "chip";
-        el.innerHTML = `${escapeHtml(w.term)} <button title="Remove">×</button>`;
+        el.innerHTML = `${escapeHtml(w.term)} <button type="button" title="Remove">×</button>`;
         el.querySelector("button").onclick = () => {
           state.words = state.words.filter(x => x.id !== w.id);
+          if (state.selectedWordId === w.id) state.selectedWordId = state.words[0]?.id || null;
           renderChips();
           saveState();
         };
@@ -569,6 +613,7 @@
       });
       const counter = document.getElementById("wordCounter");
       counter.textContent = `${state.words.length} / 15` + (state.words.length < 5 ? " (5+ recommended)" : "");
+      counter.classList.toggle("word-counter-warn", state.words.length > 0 && state.words.length < 5);
     }
 
     function detectGrammarRadar(paragraphs) {
@@ -643,7 +688,7 @@
 
       const cappedParagraphs = trimStoryToWords(paragraphs, MAX_STORY_WORDS);
       const usedText = cappedParagraphs.join(" ").toLowerCase();
-      const extraWords = terms.filter(t => !new RegExp(escapeRegExp(t), "i").test(usedText));
+      const extraWords = terms.filter(t => !new RegExp(`(^|[^\\p{L}\\p{N}])${escapeRegExp(t)}([^\\p{L}\\p{N}]|$)`, "iu").test(usedText));
       const grammarRadar = detectGrammarRadar(cappedParagraphs);
       return {
         title: `${topic} (${level} · ${lang.slice(0, 2).toUpperCase()})`,
@@ -679,8 +724,8 @@
       document.getElementById("storyTitle").textContent = state.story.title;
 
       const body = document.getElementById("storyBody");
-      const terms = state.words.map(w => w.term);
-      const regex = terms.length ? new RegExp(`(${terms.map(escapeRegExp).join("|")})`, "gi") : null;
+      const terms = state.words.map(w => w.term).filter(Boolean);
+      const regex = terms.length ? new RegExp(`(?<![\\p{L}\\p{N}])(${terms.map(escapeRegExp).join("|")})(?![\\p{L}\\p{N}])`, "giu") : null;
 
       body.innerHTML = state.story.paragraphs.map(p => {
         const safe = escapeHtml(p);
@@ -706,7 +751,9 @@
         radar.innerHTML = `<strong>${d.radarTitle}</strong><div class="muted">${escapeHtml(d.radarEmpty)}</div>`;
       }
 
-      if (!state.selectedWordId && state.words[0]) state.selectedWordId = state.words[0].id;
+      if (!state.selectedWordId || !state.words.some(w => w.id === state.selectedWordId)) {
+        state.selectedWordId = state.words[0]?.id || null;
+      }
       setTab(state.activeTab || "card");
       renderCard();
       renderCloze();
@@ -724,8 +771,14 @@
 
     function renderCard() {
       const d = I18N[state.uiLang] || I18N.en;
-      const w = state.words.find(x => x.id === state.selectedWordId);
-      if (!w) return;
+      const w = state.words.find(x => x.id === state.selectedWordId) || state.words[0];
+      if (!w) {
+        document.getElementById("cardTerm").textContent = "—";
+        document.getElementById("cardDef").textContent = "";
+        document.getElementById("cardSyn").textContent = "";
+        document.getElementById("statusButtons").innerHTML = "";
+        return;
+      }
       document.getElementById("cardTerm").textContent = w.term;
       document.getElementById("cardSource").textContent = state.targetLang.startsWith("en") ? "dictionaryapi.dev + local fallback" : "local fallback (non-EN)";
       document.getElementById("cardDef").textContent = w.definition;
@@ -735,6 +788,7 @@
       row.innerHTML = "";
       STATUSES.forEach(st => {
         const btn = document.createElement("button");
+        btn.type = "button";
         btn.className = "status-btn" + (w.status === st ? " selected" : "");
         btn.textContent = st;
         btn.onclick = () => {
@@ -758,7 +812,7 @@
     }
 
     function getWordSentence(term) {
-      return state.story?.paragraphs.find(p => new RegExp(escapeRegExp(term), "i").test(p)) || `They used ${term} carefully.`;
+      return state.story?.paragraphs.find(p => new RegExp(`(?<![\\p{L}\\p{N}])${escapeRegExp(term)}(?![\\p{L}\\p{N}])`, "iu").test(p)) || `They used ${term} carefully.`;
     }
 
     function renderCloze() {
@@ -766,7 +820,7 @@
       const idx = state.clozeIndex % state.words.length;
       const w = state.words[idx];
       const para = getWordSentence(w.term);
-      const blanked = para.replace(new RegExp(escapeRegExp(w.term), "gi"), "_____");
+      const blanked = para.replace(new RegExp(`(?<![\\p{L}\\p{N}])${escapeRegExp(w.term)}(?![\\p{L}\\p{N}])`, "giu"), "_____");
       document.getElementById("clozePrompt").textContent = `Target #${idx + 1} / ${state.words.length}`;
       document.getElementById("clozeSentence").textContent = blanked;
       document.getElementById("clozeInput").value = "";
@@ -779,7 +833,7 @@
       const lower = trimmed.toLowerCase();
       const matched = state.words.filter(w => {
         const stem = w.term.length > 5 ? w.term.slice(0, -1) : w.term;
-        return new RegExp(`\\b${escapeRegExp(stem)}`, "i").test(lower);
+        return new RegExp(`\\b${escapeRegExp(stem)}`, "iu").test(lower);
       });
       const tips = [];
       let score = 20;
@@ -852,7 +906,7 @@
     function exportCsv() {
       const lines = ["word;sentence_with_blank;definition;status"];
       state.words.forEach(w => {
-        const blank = getWordSentence(w.term).replace(new RegExp(escapeRegExp(w.term), "gi"), "_____");
+        const blank = getWordSentence(w.term).replace(new RegExp(`(?<![\\p{L}\\p{N}])${escapeRegExp(w.term)}(?![\\p{L}\\p{N}])`, "giu"), "_____");
         const row = [w.term, blank, w.definition, w.status].map(v => `"${String(v).replace(/"/g, '""')}"`).join(";");
         lines.push(row);
       });
@@ -882,22 +936,46 @@
 
     document.querySelectorAll("[data-nav]").forEach(b => b.onclick = () => setScreen(b.dataset.nav));
     document.getElementById("uiLangSelect").onchange = e => { state.uiLang = e.target.value; applyI18n(); saveState(); };
-    document.getElementById("wordInput").addEventListener("keydown", e => {
-      if (e.key === "Enter" || e.key === ",") {
+
+    const wordInput = document.getElementById("wordInput");
+    wordInput.addEventListener("keydown", e => {
+      if (e.key === "Enter" || e.key === "," || e.key === ";") {
         e.preventDefault();
-        e.target.value.split(",").forEach(addWord);
-        e.target.value = "";
+        ingestWords(wordInput.value);
+        wordInput.value = "";
       }
     });
+    wordInput.addEventListener("keyup", e => {
+      if (e.key === " " && wordInput.value.trim()) {
+        ingestWords(wordInput.value);
+        wordInput.value = "";
+      }
+    });
+    wordInput.addEventListener("paste", e => {
+      const text = e.clipboardData?.getData("text");
+      if (!text) return;
+      e.preventDefault();
+      ingestWords(text);
+      wordInput.value = "";
+    });
+
+    document.getElementById("clearWordsBtn").onclick = () => {
+      state.words = [];
+      state.story = null;
+      state.selectedWordId = null;
+      resetSessionProgress();
+      renderChips();
+      saveState();
+      showToast("Words cleared.");
+    };
 
     document.getElementById("trySampleBtn").onclick = () => {
       const lang = document.getElementById("targetLang").value;
-      const sample = SAMPLES[lang] || [];
+      const sample = SAMPLES[lang] || SAMPLES["en-US"];
       state.words = [];
       resetSessionProgress();
       sample.forEach(addWord);
-      if (state.words.length) document.getElementById("generateBtn").click();
-      else showToast("Add words first.");
+      document.getElementById("generateBtn").click();
     };
 
     document.querySelectorAll("[data-tab]").forEach(btn => btn.onclick = () => setTab(btn.dataset.tab));
@@ -1016,7 +1094,7 @@
       if (ai && Array.isArray(ai.paragraphs) && ai.paragraphs.length) {
         const capped = trimStoryToWords(ai.paragraphs, MAX_STORY_WORDS);
         const usedText = capped.join(" ").toLowerCase();
-        const extraWords = params.words.map(w => w.term).filter(t => !new RegExp(escapeRegExp(t), "i").test(usedText));
+        const extraWords = params.words.map(w => w.term).filter(t => !new RegExp(`(^|[^\\p{L}\\p{N}])${escapeRegExp(t)}([^\\p{L}\\p{N}]|$)`, "iu").test(usedText));
         return {
           title: String(ai.title || `${params.topic} (${params.level})`),
           paragraphs: capped,
@@ -1049,6 +1127,10 @@
     document.getElementById("aiKeyInput")?.addEventListener("input", e => { AI_CFG.apiKey = e.target.value; syncAiUi(); });
 
     document.getElementById("generateBtn").onclick = async () => {
+      if (wordInput.value.trim()) {
+        ingestWords(wordInput.value);
+        wordInput.value = "";
+      }
       state.targetLang = document.getElementById("targetLang").value;
       state.level = document.getElementById("levelSelect").value;
       state.format = document.getElementById("formatSelect").value;
@@ -1065,6 +1147,7 @@
         format: state.format, tone: state.tone, lang: state.targetLang
       });
       state.selectedWordId = state.words[0]?.id || null;
+      saveState();
       setScreen("reader");
     };
 
@@ -1087,57 +1170,6 @@
     syncAiUi();
     applyI18n();
     renderChips();
-    if (state.story) setScreen(state.screen);
-
-    (() => {
-      const wordInput = document.getElementById("wordInput");
-      if (!wordInput) return;
-
-      function ingestWords(raw) {
-        if (!raw || typeof addWord !== "function") return;
-        raw
-          .split(/[\s,;]+/u)
-          .map(s => s.trim())
-          .filter(Boolean)
-          .forEach(addWord);
-        syncCounterWarn();
-      }
-
-      function syncCounterWarn() {
-        const counter = document.getElementById("wordCounter");
-        if (!counter || !Array.isArray(state?.words)) return;
-        counter.classList.toggle("word-counter-warn", state.words.length > 0 && state.words.length < 5);
-      }
-
-      wordInput.addEventListener("paste", e => {
-        const text = e.clipboardData?.getData("text");
-        if (!text) return;
-        e.preventDefault();
-        ingestWords(text);
-        wordInput.value = "";
-      });
-
-      wordInput.addEventListener("keyup", e => {
-        if (e.key === " " && wordInput.value.trim().includes(" ")) {
-          ingestWords(wordInput.value);
-          wordInput.value = "";
-        }
-      });
-
-      const generateBtn = document.getElementById("generateBtn");
-      generateBtn?.addEventListener("click", () => {
-        syncCounterWarn();
-        if (Array.isArray(state?.words) && state.words.length > 0 && state.words.length < 5 && typeof showToast === "function") {
-          showToast("Tip: 5+ words give a fuller story & Cloze set.");
-        }
-      }, true);
-
-      const chipsContainer = document.getElementById("chipsContainer");
-      if (chipsContainer && typeof MutationObserver !== "undefined") {
-        new MutationObserver(syncCounterWarn).observe(chipsContainer, { childList: true });
-      }
-      syncCounterWarn();
-    })();
   </script>
 </body>
 </html>
