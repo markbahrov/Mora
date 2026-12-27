@@ -574,10 +574,47 @@
       }
     };
 
-    const SAMPLES = { };
+    const SAMPLES = {
+      "en-US": ["sun", "book", "tree", "cup", "star", "road", "rain"],
+      "uk-UA": ["сонце", "книга", "дерево", "чашка", "зірка", "дорога", "дощ"],
+      "es-ES": ["sol", "libro", "árbol", "taza", "estrella", "camino", "lluvia"],
+      "pl-PL": ["słońce", "książka", "drzewo", "kubek", "gwiazda", "droga", "deszcz"],
+      "it-IT": ["sole", "libro", "albero", "tazza", "stella", "strada", "pioggia"],
+      "fr-FR": ["soleil", "livre", "arbre", "tasse", "étoile", "route", "pluie"],
+      "de-DE": ["sonne", "buch", "baum", "tasse", "stern", "straße", "regen"]
+    };
 
-   
-    const LOCAL_DICT = { };
+    // Compact local dictionary for instant offline definitions & synonyms
+    const LOCAL_DICT = {
+      sun: { def: "The star around which the Earth orbits, providing light and warmth.", syn: "daystar" },
+      book: { def: "A written or printed work consisting of pages bound together.", syn: "volume" },
+      tree: { def: "A woody perennial plant with a trunk, branches, and leaves.", syn: "timber" },
+      cup: { def: "A small bowl-shaped container used for drinking liquids.", syn: "mug" },
+      star: { def: "A luminous celestial body visible in the night sky.", syn: "beacon" },
+      road: { def: "A wide way leading from one place to another for travel.", syn: "path" },
+      rain: { def: "Moisture condensed from the atmosphere that falls as drops.", syn: "drizzle" },
+      "сонце": { def: "Зірка Сонячної системи, джерело світла й тепла на Землі.", syn: "світило" },
+      "книга": { def: "Збірник аркушів із текстом, об'єднаних під однією обкладинкою.", syn: "том" },
+      "дерево": { def: "Багаторічна рослина з твердим стовбуром і гілками.", syn: "рослина" },
+      "чашка": { def: "Невелика посудина з ручкою для напоїв.", syn: "горнятко" },
+      "зірка": { def: "Небесне тіло, що випромінює власне світло.", syn: "світило" },
+      "дорога": { def: "Смуга землі або маршрут для пересування між місцями.", syn: "шлях" },
+      "дощ": { def: "Атмосферні опади у вигляді крапель води.", syn: "злива" },
+      sol: { def: "La estrella central del sistema solar que da luz y calor.", syn: "astro" },
+      libro: { def: "Conjunto de hojas escritas o impresas unidas en un volumen.", syn: "tomo" },
+      "árbol": { def: "Planta leñosa de tronco alto y ramas.", syn: "planta" },
+      taza: { def: "Recipiente pequeño con asa para beber líquidos.", syn: "pocillo" },
+      estrella: { def: "Cuerpo celeste que brilla con luz propia.", syn: "astro" },
+      camino: { def: "Vía que se usa para ir de un lugar a otro.", syn: "ruta" },
+      lluvia: { def: "Agua que cae de las nubes en forma de gotas.", syn: "chubasco" },
+      "słońce": { def: "Gwiazda central Układu Słonecznego, źródło światła i ciepła.", syn: "gwiazda" },
+      "książka": { def: "Zbiór zapisanych lub drukowanych stron w oprawie.", syn: "tom" },
+      drzewo: { def: "Wieloletnia roślina o zdrewniałym pniu i koronie.", syn: "roślina" },
+      kubek: { def: "Niewielkie naczynie z uchem do picia napojów.", syn: "filiżanka" },
+      gwiazda: { def: "Ciało niebieskie świecące własnym światłem.", syn: "ciało niebieskie" },
+      droga: { def: "Trasa przeznaczona do przemieszczania się między miejscami.", syn: "szlak" },
+      deszcz: { def: "Opad atmosferyczny w postaci kropel wody.", syn: "opad" }
+    };
 
     const AI_CFG = {
       enabled: false,
