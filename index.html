@@ -276,7 +276,6 @@
           <div style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; align-items:center;">
             <div>
               <strong>AI Engine (optional)</strong>
-              <div class="muted" id="aiStatusText">Mode: Local fallback (offline-safe)</div>
             </div>
             <label class="chip" style="cursor:pointer;">
               <input type="checkbox" id="useAiToggle" /> Use LLM API
@@ -424,17 +423,6 @@
       }
     };
 
-    const LOCAL_DICT = {
-      sun: { def: "The star around which the Earth orbits.", syn: "starlight" },
-      book: { def: "A written or printed work consisting of pages.", syn: "volume" },
-      tree: { def: "A woody perennial plant with a trunk and branches.", syn: "timber" },
-      cup: { def: "A small bowl-shaped container for drinking.", syn: "mug" },
-      star: { def: "A luminous ball of gas in space.", syn: "body" },
-      road: { def: "A prepared surface for vehicles to travel on.", syn: "route" },
-      rain: { def: "Water falling from clouds in drops.", syn: "shower" },
-      spooky: { def: "Eerie, strange, or frightening.", syn: "creepy" }
-    };
-
     const SAMPLES = {
       "en-US": ["sun", "book", "tree", "cup", "star", "road", "rain"],
       "uk-UA": ["сонце", "книга", "дерево", "чашка", "зірка", "дорога", "дощ"],
@@ -578,8 +566,6 @@
         id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random()),
         term,
         status: "New",
-        definition: LOCAL_DICT[term]?.def || "Local fallback definition (no external lookup for this term).",
-        synonym: LOCAL_DICT[term]?.syn || "—",
         clozePassed: false
       });
       renderChips();
@@ -780,7 +766,6 @@
         return;
       }
       document.getElementById("cardTerm").textContent = w.term;
-      document.getElementById("cardSource").textContent = state.targetLang.startsWith("en") ? "dictionaryapi.dev + local fallback" : "local fallback (non-EN)";
       document.getElementById("cardDef").textContent = w.definition;
       document.getElementById("cardSyn").textContent = `${d.synonymPrefix}: ${w.synonym}`;
 
@@ -1050,7 +1035,6 @@
       key.value = AI_CFG.apiKey;
       status.textContent = (AI_CFG.enabled && AI_CFG.apiKey.trim())
         ? `Mode: Live LLM (${AI_CFG.model})`
-        : "Mode: Local fallback (offline-safe)";
     }
 
     async function callAiJson(systemPrompt, userPrompt) {
@@ -1102,7 +1086,7 @@
           grammarRadar: Array.isArray(ai.grammarRadar) && ai.grammarRadar.length ? ai.grammarRadar : detectGrammarRadar(capped)
         };
       }
-      return generateStoryLocal(params);
+      return { title: `${params.topic} (${params.level})`, paragraphs: [], extraWords: params.words.map(w => w.term), grammarRadar: [] };
     }
 
     async function evaluateSentenceSmart(text) {
